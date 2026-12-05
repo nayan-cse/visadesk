@@ -150,6 +150,12 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#d9626
 <option value="Assistant High Commission of India, Rajshahi">BANGLADESH-RAJSHAHI</option>
 <option value="Assistant High Commission of India, Sylhet">BANGLADESH-SYLHET</option>
 </select></label>
+<label id="districtLabel" class="wide" hidden>বর্তমান ঠিকানা কি ঢাকা জেলার মধ্যে?
+<select name="addressDistrict" disabled required>
+<option value="">নির্বাচন করুন</option>
+<option value="Dhaka">হ্যাঁ — ঢাকা জেলা</option>
+<option value="Bangladesh">না — ঢাকা জেলার বাইরে</option>
+</select></label>
 <label>পুরো নাম<input name="applicant" maxlength="100" required></label>
 <label>পাসপোর্ট নম্বর<input name="passport" maxlength="25" required></label>
 <label>জাতীয়তা<input name="nationality" value="Bangladeshi" maxlength="50" required></label>
@@ -233,6 +239,20 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#d9626
 </div>
 <script>
 const form = document.querySelector('#entry');
+const mission = form.elements.mission;
+const addressDistrict = form.elements.addressDistrict;
+function updateDistrictField() {
+  const active = Boolean(mission.value);
+  document.querySelector('#districtLabel').hidden = !active;
+  addressDistrict.disabled = !active;
+  addressDistrict.required = active;
+}
+mission.addEventListener('change', () => {
+  addressDistrict.value = '';
+  addressDistrict.setCustomValidity('');
+  updateDistrictField();
+});
+updateDistrictField();
 const purposePreset = document.querySelector('#purposePreset');
 const purposeTypes = {
   tourism: ['যেসব শহরে যাবেন (ইংরেজিতে, কমা দিয়ে লিখুন)', 'tourism and sightseeing in '],
@@ -298,7 +318,7 @@ form.addEventListener('input', (event) => {
 });
 form.addEventListener('reset', () => {
   for (const field of form.querySelectorAll('input, textarea, select')) field.setCustomValidity('');
-  queueMicrotask(updatePurposeFields);
+  queueMicrotask(() => { updatePurposeFields(); updateDistrictField(); });
   preview.hidden = true;
   document.title = pageTitle;
   for (const field of preview.querySelectorAll('[data-field]')) field.textContent = '';
@@ -326,7 +346,7 @@ form.addEventListener('submit', (event) => {
     values.purpose += (['student', 'attendant'].includes(purposePreset.value) ? ', located at ' : ', at ') + values.venueAddress.replace(/[.]+$/, '');
   }
   values.purpose = values.purpose.replace(/^the purpose of /, '');
-  values.city = values.mission.split(',').pop().trim();
+  values.city = values.addressDistrict;
   for (const name of ['birth', 'signed']) {
     values[name] = dateFormat.format(new Date(values[name] + 'T00:00:00Z'));
   }
