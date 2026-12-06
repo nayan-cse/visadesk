@@ -1556,7 +1556,7 @@ function renderResult(source){
  if(busy&&!r&&!error){title='সর্বশেষ তথ্য যাচাই করা হচ্ছে';description='মূল পোর্টাল থেকে ফলাফল আনা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।';}
  else if(r){title=info.title;description=shortMeaning(source,r);}
  else{title='ফলাফল পাওয়া যায়নি';description=error||'এই মুহূর্তে ফলাফল আনা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।';}
- const meta=r?'<div class="portal-status-meta"><span>সর্বশেষ যাচাই: '+esc(date(r.checkedAt))+'</span></div>':'';
+ const meta=r?'<div class="portal-status-meta"><span>সময়: '+esc(date(r.checkedAt))+'</span></div>':'';
  const markup='<section class="portal-status-card tone-'+tone+'"><div class="portal-status-heading"><span class="portal-status-icon" aria-hidden="true">'+glyph+'</span><strong>'+heading+'</strong></div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p>'+meta+'</section>';
  card.innerHTML=markup;
 }
