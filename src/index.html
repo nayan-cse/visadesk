@@ -1456,6 +1456,26 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(40,103,232,.38)!impo
 .delivery-dock .delivery-tracker{box-shadow:0 1px 2px rgba(24,48,100,.04),0 16px 30px -22px rgba(31,64,140,.40)!important}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Active step: animated processing state */
+.tracker-progress-bar{position:relative}
+.tracker-progress-flow{position:absolute;top:0;bottom:0;border-radius:0 8px 8px 0;overflow:hidden;background:repeating-linear-gradient(115deg,#e0a12d 0 8px,#f3c25f 8px 16px);background-size:22.6px 100%;animation:trk-stripes .8s linear infinite,trk-breathe 1.6s ease-in-out infinite}
+.tracker-progress-flow:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,#ffffff88 50%,transparent 75%);transform:translateX(-100%);animation:trk-sweep 1.4s ease-in-out infinite}
+.tracker-step.active .tracker-step-dot{box-shadow:0 0 0 0 #e0a12d66;animation:trk-pulse 1.6s ease-out infinite}
+.tracker-step.active .tracker-step-dot:before{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:#e0a12d;border-right-color:#e0a12d88;animation:trk-spin 1s linear infinite}
+.tracker-step.active .tracker-step-label{color:#9a670d}
+.tracker-step-state{display:block;font-size:inherit;font-weight:700;color:#b97a10;line-height:1.3;animation:trk-blink 1.6s ease-in-out infinite}
+.tracker-step-state:after{content:'';display:inline-block;width:1.2em;text-align:left;animation:trk-dots 1.4s steps(1,end) infinite}
+.tracker-step.done.to-active:after{background:repeating-linear-gradient(90deg,#16a05a 0 6px,#e0a12d 6px 12px)!important;background-size:12px 100%;animation:trk-line .7s linear infinite}
+@keyframes trk-stripes{to{background-position:22.6px 0}}
+@keyframes trk-breathe{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes trk-sweep{to{transform:translateX(100%)}}
+@keyframes trk-pulse{0%{box-shadow:0 0 0 0 #e0a12d77}70%{box-shadow:0 0 0 8px #e0a12d00}100%{box-shadow:0 0 0 0 #e0a12d00}}
+@keyframes trk-spin{to{transform:rotate(360deg)}}
+@keyframes trk-blink{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes trk-dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+@keyframes trk-line{to{background-position:12px 0}}
+@media(prefers-reduced-motion:reduce){.tracker-progress-flow,.tracker-progress-flow:after,.tracker-step.active .tracker-step-dot,.tracker-step.active .tracker-step-dot:before,.tracker-step-state,.tracker-step-state:after,.tracker-step.done.to-active:after{animation:none!important}}
 </style>
 </head><body><main class="shell" id="app" data-phase="entry"><header class="header"><a class="brand" href="/" aria-label="VisaDesk"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Visa<small>Desk</small></a><div class="header-actions"><span class="header-note">ভিসা ও পাসপোর্ট ট্র্যাকার</span></div></header><nav class="tool-nav" aria-label="ভিসাডেস্কের টুলসমূহ"><a href="/" aria-current="page">ভিসা ট্র্যাকার</a><a href="/undertaking">আন্ডারটেকিং ফরম</a></nav><section class="hero" id="introHero"><span class="eyebrow">ভিসা ও পাসপোর্টের অবস্থা যাচাই</span></section><div class="flow-shell"><nav id="flowSteps" class="stepper" aria-label="চেক করার ধাপ"><div class="flow-step active" id="step-entry"><b>১</b> আবেদনের তথ্য</div><div class="flow-step" id="step-review"><b>২</b> ক্যাপচা যাচাই</div><div class="flow-step" id="step-result"><b>৩</b> ফলাফল</div></nav><section class="operation-panel hidden" id="operationPanel" aria-live="polite" aria-label="চেক করার অগ্রগতি"><div class="operation-icon" id="operationIcon" aria-hidden="true">↻</div><div class="operation-content"><div class="operation-top"><strong id="operationTitle"></strong><span id="operationCount"></span></div><p id="operationMessage"></p><div class="operation-track" id="operationTrack" role="progressbar" aria-label="সম্পন্ন চেকের কাজ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="operationFill" style="width:0%"></span></div></div></section><section id="entryStage" class="card form-card"><div class="panel-heading"><span class="panel-icon" aria-hidden="true">▤</span><div><h2>আবেদনের তথ্য দিন</h2><p>আবেদনপত্র ও পাসপোর্ট অনুযায়ী নম্বর লিখুন।</p></div></div><form id="trackingForm"><div class="fields-wrap" id="fieldsWrap"><div class="fields"><div class="field"><label for="applicationId">BGD / আবেদন নম্বর</label><input id="applicationId" aria-controls="recentSuggestions" aria-expanded="false" type="text" required pattern="BGD[A-Za-z0-9]{7,25}" maxlength="28" placeholder="BGD দিয়ে শুরু হওয়া নম্বর" autocomplete="off" spellcheck="false" autocapitalize="characters" autocorrect="off"></div><div class="field"><label for="passportNo">পাসপোর্ট নম্বর</label><div class="input-wrap"><input id="passportNo" aria-controls="recentSuggestions" aria-expanded="false" type="text" required pattern="[A-Za-z0-9]{5,20}" maxlength="20" placeholder="পাসপোর্টে থাকা নম্বর" autocomplete="off" autocapitalize="characters" autocorrect="off"><button class="eye" type="button" id="togglePassport" hidden tabindex="-1" aria-label="পাসপোর্ট নম্বর দেখান">দেখুন</button></div></div></div><section id="recentSuggestions" class="suggestion-panel hidden" aria-label="আগে চেক করা নম্বর"><div class="suggestion-heading"><strong>সাম্প্রতিক অনুসন্ধান</strong><button id="clearRecents" class="clear-recents" type="button" hidden>সব মুছুন</button></div><div id="recentSuggestionsList" class="suggestion-list"></div><p class="suggestion-note" hidden>এই ব্রাউজারে রাখা সর্বশেষ ৮টি নম্বরের জোড়া</p></section></div><div class="actions"><button type="button" class="btn secondary" id="newApplication">ঘর খালি করুন</button><button class="btn primary" type="submit" id="checkBtn">ক্যাপচা প্রস্তুত করুন</button></div><p class="status-line" id="formFeedback" role="status"></p></form></section><section id="reviewStage" class="card review-card hidden"><div class="panel-heading"><span class="panel-icon" aria-hidden="true">✓</span><div><h2>ক্যাপচা ঠিক আছে কি না দেখুন</h2><p>ছবির সঙ্গে লেখা মিলিয়ে নিন। ভুল হলে ঠিক করুন।</p></div></div><div class="review-summary"><span>BGD নম্বর: <strong id="reviewApplication"></strong></span><span>পাসপোর্ট নম্বর: <strong id="reviewPassport"></strong></span><button type="button" class="edit" id="editDetails">তথ্য বদলান</button></div><form id="captchaForm"><div id="captchaPanel"><div class="captcha-sources" id="captchaSources"></div></div><div class="actions"><button class="btn primary" type="submit" id="confirmBtn">ঠিক আছে, ফলাফল দেখুন</button></div><p class="status-line" id="reviewFeedback" role="status"></p></form></section><section id="resultStage" class="result-window hidden" aria-labelledby="resultHeading"><div class="result-intro"><div><h2 id="resultHeading">আপনার আবেদনের ফলাফল</h2><p>ভিসার সিদ্ধান্ত ও পাসপোর্টের অগ্রগতি</p></div></div><section class="results" id="resultsSection" aria-label="চেকের ফলাফল" aria-live="polite"><article class="card result-card" id="visaResult"></article><article class="card result-card" id="ivacResult"></article></section><div id="deliveryDock" class="delivery-dock" aria-live="polite"></div><div class="retry-row"><button class="btn secondary hidden" id="retryCaptcha" type="button">আবার চেক করুন</button></div><div class="result-actions result-actions-bottom" aria-label="ফলাফল ব্যবস্থাপনা"><button type="button" class="btn secondary" id="resultNewApplication">অন্য ফাইলের স্ট্যাটাস দেখুন</button><button type="button" class="btn primary" id="saveResults" disabled>↓ ছবি সংরক্ষণ করুন</button></div><p id="saveFeedback" class="status-line" role="status"></p></section></div></main><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1555,7 +1575,7 @@ function deliveryProgress(r){
  const delivered=r?.stage==='delivered'||/^delivered(?: from cent(?:er|re))?$/i.test(String(r?.label||'').trim());
  const steps=delivered?deliveryLabels.map(label=>({label,done:true})):validSteps?r.deliverySteps:null;
  const supplied=steps!==null,done=supplied?steps.filter(s=>s.done).length:null;
- return {supplied,steps,done,percent:done===null?null:done*25,currentIndex:delivered?3:deliveryStages.indexOf(r?.stage)};
+ return {supplied,steps,done,percent:done===null?null:done*25,currentIndex:delivered?3:deliveryStages.indexOf(r?.stage),activeIndex:supplied?steps.findIndex(s=>!s.done):-1};
 }
 
 /* A tiny shared document glyph keeps all four scenes visually consistent. */
@@ -1725,33 +1745,39 @@ function resolveIvacCenterName(r){
  return codeCenter?'আইভ্যাক '+codeCenter:'আইভ্যাক';
 }
 function renderDelivery(r){
- const {supplied,steps,done,percent,currentIndex}=deliveryProgress(r);
+ const {supplied,steps,done,percent,activeIndex:currentIndex}=deliveryProgress(r);
  const center=resolveIvacCenterName(r);
  const deliveryDate=extractDeliveryDate(r);
  const currentTitle=explain('ivac',r).title;
  const count=done===null?'ধাপের তথ্য পাওয়া যায়নি':done.toLocaleString('bn-BD')+' / ৪টি ধাপ সম্পন্ন';
- const processNames=['আইভ্যাক কেন্দ্রে আবেদন গ্রহণ','আবেদনের প্রক্রিয়া শুরু','পাসপোর্ট সংগ্রহের জন্য প্রস্তুত','কেন্দ্র থেকে পাসপোর্ট হস্তান্তর'];
+ const isDhaka=/ঢাকা/.test(center),knownCenter=/আইভ্যাক\s+\S/.test(center);
+ const missionText=isDhaka?'ভারতীয় হাই কমিশনে':knownCenter?'ভারতীয় সহকারী হাই কমিশনে':'ভারতীয় মিশনে';
+ const processNames=[esc(center)+' কেন্দ্রে আবেদন গ্রহণ','আবেদন '+missionText+' পাঠানো হয়েছে',esc(center)+' থেকে পাসপোর্ট সংগ্রহের জন্য প্রস্তুত',esc(center)+' থেকে পাসপোর্ট হস্তান্তর'];
  const progressSteps=deliveryLabels.map((_,i)=>{
   const complete=!!(supplied&&steps[i].done),active=!complete&&i===currentIndex;
   const state=complete?'done':active?'active':supplied?'pending':'unknown';
   const marker=complete?'✓':(i+1).toLocaleString('bn-BD');
-  return '<li class="tracker-step '+state+'"><span class="tracker-step-dot" aria-hidden="true">'+marker+'</span><span class="tracker-step-label">ধাপ '+(i+1).toLocaleString('bn-BD')+'</span></li>';
+  const toActive=complete&&supplied&&(i+1)===currentIndex&&!steps[i+1].done;
+  const stateNote=active?'<small class="tracker-step-state">প্রক্রিয়াধীন</small>':'';
+  return '<li class="tracker-step '+state+(toActive?' to-active':'')+'"'+(active?' aria-current="step"':'')+'><span class="tracker-step-dot" aria-hidden="true">'+marker+'</span><span class="tracker-step-label">ধাপ '+(i+1).toLocaleString('bn-BD')+stateNote+'</span></li>';
  }).join('');
  const rows=deliveryLabels.map((_,i)=>{
   const complete=!!(supplied&&steps[i].done),active=!complete&&i===currentIndex;
   const state=complete?'done':active?'active':supplied?'pending':'unknown';
-  const label=complete?'সম্পন্ন':active?'চলমান':supplied?'অপেক্ষমাণ':'তথ্য নেই';
+  const label=complete?'সম্পন্ন':active?'প্রক্রিয়াধীন':supplied?'অপেক্ষমাণ':'তথ্য নেই';
   return '<tr><td>ধাপ '+(i+1).toLocaleString('bn-BD')+'</td><td>'+processNames[i]+'</td><td><span class="tracker-status '+state+'">'+label+'</span></td></tr>';
  }).join('');
  const applicant=r?.applicantName?'<div class="tracker-meta-item applicant-meta"><span class="tracker-meta-label">আবেদনকারীর নাম:</span><strong class="applicant-value" data-value="'+esc(r.applicantName)+'">'+esc(r.applicantName)+'</strong><button type="button" class="applicant-visibility" data-toggle-applicant aria-label="আবেদনকারীর নাম লুকান" title="নাম লুকান"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></div>':'<div class="tracker-meta-item"><span class="tracker-meta-label">আবেদনকারীর নাম:</span><strong>তথ্য পাওয়া যায়নি</strong></div>';
  const dateMeta='<div class="tracker-meta-item"><span class="tracker-meta-label">ডেলিভারি:</span><strong>'+esc(currentTitle)+'</strong><span class="tracker-date">'+(deliveryDate?'· '+esc(deliveryDate):'· তারিখ পাওয়া যায়নি')+'</span><svg class="tracker-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg></div>';
  const percentage=percent===null?'—':percent.toLocaleString('bn-BD')+'%';
+  const hasActive=!!supplied&&currentIndex>=0&&currentIndex<4&&!steps[currentIndex].done;
+  const flowWidth=hasActive?Math.max(0,Math.round((currentIndex*25+12.5-percent)*10)/10):0;
  return '<section class="delivery-tracker" aria-label="আইভ্যাক পাসপোর্ট ডেলিভারি ট্র্যাকার">'+
   '<div class="delivery-heading"><span class="parcel-icon" aria-hidden="true">▣</span><h4>'+esc(center)+' <span>পাসপোর্ট ডেলিভারি ট্র্যাকার</span></h4></div>'+
   '<div class="tracker-meta">'+dateMeta+applicant+'</div>'+
   '<div class="tracker-progress"><div class="tracker-progress-head"><strong>ডেলিভারির অগ্রগতি</strong><span>'+esc(count)+'</span><b>'+percentage+'</b></div>'+
   '<ol class="tracker-step-list" aria-label="ডেলিভারির চারটি ধাপ">'+progressSteps+'</ol>'+
-  '<div class="tracker-progress-bar"><span style="width:'+(percent===null?0:percent)+'%"></span></div></div>'+
+  '<div class="tracker-progress-bar"'+(flowWidth>0?' data-processing="true"':'')+'><span style="width:'+(percent===null?0:percent)+'%"></span>'+(flowWidth>0?'<i class="tracker-progress-flow" style="left:'+percent+'%;width:'+flowWidth+'%"></i>':'')+'</div></div>'+
   '<div class="tracker-table-wrap"><table class="tracker-table"><thead><tr><th>ধাপ</th><th>প্রক্রিয়া</th><th>অবস্থা</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
   '</section>';
 }
