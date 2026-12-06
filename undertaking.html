@@ -1,22 +1,14 @@
 <!doctype html>
-<html lang="bn" data-theme="dark">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VisaDesk | Visa Undertaking Form</title>
-<script>
-try {
-  if (localStorage.getItem('visadesk.theme') === 'light') {
-    document.documentElement.dataset.theme = 'light';
-  }
-} catch {}
-</script>
+<title>VisaDesk | ভিসা অঙ্গীকারনামা ফরম</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 /* ================= PAGE (user-facing) ================= */
 :root{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--subtle:#f6f9fb;--ink:#1d3246;--muted:#5d7388;--line:#dfe8ef;--accent:#5263d9;--accent-soft:#eef0ff;--accent-ink:#fff;--focus:#8793f0;--ok:#147652;--ok-soft:#eaf7f0;--shadow:0 18px 48px #2334550f;--glow-a:#e5e9fb;--glow-b:#e6f3f6;--radius:22px}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1222;--surface:#131f34;--subtle:#192840;--ink:#eef5fc;--muted:#a8bacd;--line:#2b3c56;--accent:#a2afff;--accent-soft:#263256;--accent-ink:#0b1222;--focus:#a2afff;--ok:#7bdbae;--ok-soft:#173c33;--shadow:0 18px 48px #00000035;--glow-a:#16244a;--glow-b:#10303a}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.6 'Noto Sans Bengali','DM Sans',system-ui,sans-serif;background:radial-gradient(ellipse at 10% 0,var(--glow-a),transparent 46%),radial-gradient(ellipse at 100% 30%,var(--glow-b),transparent 40%),var(--bg);transition:background-color .2s,color .2s}
 [hidden]{display:none!important}
@@ -27,7 +19,6 @@ body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.6 'Noto Sans Bengali
 .brand small{color:var(--accent);font-size:25px}
 .brand-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line)}
 .brand-icon svg{width:22px;height:22px}
-.theme-toggle{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border-radius:24px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 12px 'Noto Sans Bengali','DM Sans',sans-serif;cursor:pointer;box-shadow:0 3px 10px #183a5208}
 
 .tool-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 22px}
 .tool-nav a{border:1px solid var(--line);border-radius:12px;padding:9px 16px;color:var(--muted);background:var(--surface);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .15s,color .15s}
@@ -75,7 +66,6 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#d9626
 .btn.primary:hover{transform:translateY(-1px)}
 .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--muted)}
-.btn:focus-visible,.theme-toggle:focus-visible,.tool-nav a:focus-visible,.brand:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 
 #preview{margin-top:22px}
 .preview-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px 20px;margin-bottom:16px;border-radius:18px;border:1px solid var(--line);background:var(--ok-soft)}
@@ -108,7 +98,6 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#d9626
 #paper p [data-field],#paper td[data-field]{font-weight:700}
 @page{size:A4;margin:19mm 25mm}
 @media print{
-  :root[data-theme]{color-scheme:light}
   #paper,.desk #paper{padding:0;border-radius:0;box-shadow:none}
   body,main{background:white;border:0;margin:0;padding:0;max-width:none;border-radius:0;box-shadow:none}
   .shell{padding:0;max-width:none}
@@ -117,20 +106,21 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#d9626
   .desk{padding:0;border:0;background:none;box-shadow:none;border-radius:0}
   #paper tr,#paper .signature{break-inside:avoid}
 }
+:root{color-scheme:light!important}
+.btn:focus-visible,.tool-nav a:focus-visible,.brand:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 </style>
 </head>
 <body>
 <div class="shell">
 <div class="topbar">
 <a class="brand" href="/" aria-label="VisaDesk"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Visa<small>Desk</small></a>
-<button type="button" class="theme-toggle" id="themeToggle" aria-pressed="true"><span id="themeIcon" aria-hidden="true">☀</span><span id="themeLabel">দিনের মোড</span></button>
 </div>
-<nav class="tool-nav" aria-label="VisaDesk tools"><a href="/">ভিসা ট্র্যাকার</a><a href="/undertaking" aria-current="page">Undertaking Form</a></nav>
+<nav class="tool-nav" aria-label="VisaDesk tools"><a href="/">ভিসা ট্র্যাকার</a><a href="/undertaking" aria-current="page">অঙ্গীকারনামা ফরম</a></nav>
 
 <header class="intro">
-<h1>Visa Undertaking Form</h1>
-<p>তথ্য পূরণ করুন, প্রিভিউ দেখে PDF সেভ করুন, তারপর প্রিন্ট করে হাতে স্বাক্ষর করুন।</p>
-<ol class="flow" aria-label="ধাপসমূহ"><li><b>1</b>তথ্য দিন</li><li><b>2</b>প্রিভিউ দেখুন</li><li><b>3</b>PDF সেভ ও স্বাক্ষর</li></ol>
+<h1>ভিসা অঙ্গীকারনামা ফরম</h1>
+<p>তথ্য পূরণ করুন, প্রিভিউ দেখে PDF সংরক্ষণ করুন, তারপর প্রিন্ট করে হাতে স্বাক্ষর করুন।</p>
+<ol class="flow" aria-label="ধাপসমূহ"><li><b>1</b>তথ্য দিন</li><li><b>2</b>প্রিভিউ দেখুন</li><li><b>3</b>PDF সংরক্ষণ ও স্বাক্ষর</li></ol>
 </header>
 
 <main class="card">
@@ -143,12 +133,12 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#d9626
 
 <label class="wide">ভিসা মিশন
 <select name="mission" required>
-<option value="">Select Mission</option>
-<option value="Assistant High Commission of India, Chittagong">BANGLADESH-CHITTAGONG</option>
-<option value="High Commission of India, Dhaka">BANGLADESH-DHAKA</option>
-<option value="Assistant High Commission of India, Khulna">BANGLADESH-KHULNA</option>
-<option value="Assistant High Commission of India, Rajshahi">BANGLADESH-RAJSHAHI</option>
-<option value="Assistant High Commission of India, Sylhet">BANGLADESH-SYLHET</option>
+<option value="">মিশন নির্বাচন করুন</option>
+<option value="Assistant High Commission of India, Chittagong">বাংলাদেশ—চট্টগ্রাম</option>
+<option value="High Commission of India, Dhaka">বাংলাদেশ—ঢাকা</option>
+<option value="Assistant High Commission of India, Khulna">বাংলাদেশ—খুলনা</option>
+<option value="Assistant High Commission of India, Rajshahi">বাংলাদেশ—রাজশাহী</option>
+<option value="Assistant High Commission of India, Sylhet">বাংলাদেশ—সিলেট</option>
 </select></label>
 <label id="districtLabel" class="wide" hidden>বর্তমান ঠিকানা কি ঢাকা জেলার মধ্যে?
 <select name="addressDistrict" disabled required>
@@ -170,15 +160,15 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#d9626
 <label class="wide">ভারত ভ্রমণের উদ্দেশ্য
 <select id="purposePreset" required>
 <option value="">উদ্দেশ্য বেছে নিন</option>
-<option value="tourism">Tourist Visa</option>
-<option value="business">Business Visa</option>
-<option value="medical">Medical Visa (M1)</option>
-<option value="attendant">Medical Attendant (রোগীর সঙ্গে যাবেন) (M2)</option>
-<option value="student">Student Visa</option>
-<option value="conference">Conference</option>
-<option value="interview">Embassy Visa Interview (Double Entry)</option>
-<option value="pilgrimage">Pilgrimage (Entry Visa)</option>
-<option value="custom">Other</option>
+<option value="tourism">পর্যটন ভিসা (T1)</option>
+<option value="business">ব্যবসায়িক ভিসা (B1)</option>
+<option value="medical">চিকিৎসা ভিসা (M1)</option>
+<option value="attendant">চিকিৎসা সহকারী (রোগীর সঙ্গে যাবেন) (M2)</option>
+<option value="student">শিক্ষার্থী ভিসা (S1)</option>
+<option value="conference">সম্মেলন (B5)</option>
+<option value="interview">দূতাবাসে ভিসা সাক্ষাৎকার (দ্বৈত প্রবেশ) (X3)</option>
+<option value="pilgrimage">তীর্থযাত্রা (প্রবেশ ভিসা) (X2)</option>
+<option value="custom">অন্যান্য</option>
 </select></label>
 <label id="detailLabel" class="wide" hidden><span id="detailCaption"></span>
 <input name="purposeDetail" maxlength="140" disabled></label>
@@ -238,6 +228,7 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#d9626
 </section>
 </div>
 <script>
+try { localStorage.removeItem('visadesk.theme.v2'); } catch {}
 const form = document.querySelector('#entry');
 const mission = form.elements.mission;
 const addressDistrict = form.elements.addressDistrict;
@@ -354,7 +345,7 @@ form.addEventListener('submit', (event) => {
     field.textContent = values[field.dataset.field];
   }
   preview.hidden = false;
-  document.title = 'Visa Undertaking Form - ' + values.applicant.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
+  document.title = 'ভিসা অঙ্গীকারনামা ফরম - ' + values.applicant.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
   preview.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   downloadButton.focus({ preventScroll: true });
 });
@@ -585,21 +576,6 @@ downloadButton.addEventListener('click', () => {
   }
 });
 
-/* theme toggle (shares the 'visadesk.theme' key with the tracker page) */
-const themeToggle = document.querySelector('#themeToggle');
-function applyTheme(dark) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  themeToggle.setAttribute('aria-pressed', String(dark));
-  themeToggle.setAttribute('aria-label', dark ? 'দিনের মোড চালু করুন' : 'নাইট মোড চালু করুন');
-  document.querySelector('#themeIcon').textContent = dark ? '☀' : '☾';
-  document.querySelector('#themeLabel').textContent = dark ? 'দিনের মোড' : 'নাইট মোড';
-}
-applyTheme(document.documentElement.dataset.theme !== 'light');
-themeToggle.addEventListener('click', () => {
-  const dark = document.documentElement.dataset.theme !== 'dark';
-  applyTheme(dark);
-  try { localStorage.setItem('visadesk.theme', dark ? 'dark' : 'light'); } catch {}
-});
 </script>
 </body>
 </html>
