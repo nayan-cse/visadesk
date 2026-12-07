@@ -1506,6 +1506,29 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(40,103,232,.38)!impo
  #reviewStage .source-error{min-height:0!important;margin-top:6px!important;line-height:1.5!important}
  #reviewStage .source-box{scroll-margin-top:10px}
 }
+
+/* Result loading state */
+.vd-load{display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.vd-load-head{display:flex;align-items:center;gap:10px;color:#2867e8;font-weight:700}
+.vd-spinner{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:3px solid #dbe6fa;border-top-color:#2867e8;border-right-color:#6b9bf5;animation:vd-spin .9s linear infinite}
+.vd-load h3{margin:2px 0 0;font-size:18px;line-height:1.5;color:#1b2940}
+.vd-load-msg{margin:0;min-height:1.6em;font-size:13.5px;line-height:1.6;color:#5c6b82}
+.vd-load-msg.in{animation:vd-fade .45s ease both}
+.vd-load-bar{position:relative;height:7px;border-radius:99px;background:#e4ecf8;overflow:hidden;margin-top:2px}
+.vd-load-bar i{position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:99px;background:linear-gradient(90deg,#2867e8,#16a05a);animation:vd-slide 1.5s cubic-bezier(.45,0,.25,1) infinite}
+.vd-skel{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.vd-skel i{display:block;height:12px;border-radius:8px;width:100%;background:linear-gradient(90deg,#eef2f8 25%,#f8fafd 45%,#eef2f8 65%);background-size:220% 100%;animation:vd-shimmer 1.4s linear infinite}
+.vd-skel i:last-child{width:62%}
+.vd-skel-steps{display:flex;align-items:center;margin-top:8px}
+.vd-skel-steps b{flex:0 0 26px;height:26px;border-radius:50%;background:#e4ecf8;animation:vd-pulse 1.4s ease-in-out infinite}
+.vd-skel-steps s{flex:1;height:3px;margin:0 6px;border-radius:3px;background:#e4ecf8;text-decoration:none}
+.vd-skel-steps b:nth-of-type(2){animation-delay:.18s}.vd-skel-steps b:nth-of-type(3){animation-delay:.36s}.vd-skel-steps b:nth-of-type(4){animation-delay:.54s}
+@keyframes vd-spin{to{transform:rotate(360deg)}}
+@keyframes vd-slide{0%{left:-40%}100%{left:102%}}
+@keyframes vd-shimmer{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@keyframes vd-pulse{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1)}}
+@keyframes vd-fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.vd-spinner,.vd-load-bar i,.vd-skel i,.vd-skel-steps b,.vd-load-msg.in{animation:none!important}.vd-load-bar i{left:0;width:45%}}
 </style>
 </head><body><main class="shell" id="app" data-phase="entry"><header class="header"><a class="brand" href="/" aria-label="VisaDesk"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Visa<small>Desk</small></a><div class="header-actions"><span class="header-note">ভিসা ও পাসপোর্ট ট্র্যাকার</span></div></header><nav class="tool-nav" aria-label="ভিসাডেস্কের টুলসমূহ"><a href="/" aria-current="page">ভিসা ট্র্যাকার</a><a href="/undertaking">আন্ডারটেকিং ফরম</a></nav><section class="hero" id="introHero"><span class="eyebrow">ভিসা ও পাসপোর্টের অবস্থা যাচাই</span></section><div class="flow-shell"><nav id="flowSteps" class="stepper" aria-label="চেক করার ধাপ"><div class="flow-step active" id="step-entry"><b>১</b> আবেদনের তথ্য</div><div class="flow-step" id="step-review"><b>২</b> ক্যাপচা যাচাই</div><div class="flow-step" id="step-result"><b>৩</b> ফলাফল</div></nav><section class="operation-panel hidden" id="operationPanel" aria-live="polite" aria-label="চেক করার অগ্রগতি"><div class="operation-icon" id="operationIcon" aria-hidden="true">↻</div><div class="operation-content"><div class="operation-top"><strong id="operationTitle"></strong><span id="operationCount"></span></div><p id="operationMessage"></p><div class="operation-track" id="operationTrack" role="progressbar" aria-label="সম্পন্ন চেকের কাজ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="operationFill" style="width:0%"></span></div></div></section><section id="entryStage" class="card form-card"><div class="panel-heading"><span class="panel-icon" aria-hidden="true">▤</span><div><h2>আবেদনের তথ্য দিন</h2><p>আবেদনপত্র ও পাসপোর্ট অনুযায়ী নম্বর লিখুন।</p></div></div><form id="trackingForm"><div class="fields-wrap" id="fieldsWrap"><div class="fields"><div class="field"><label for="applicationId">BGD / আবেদন নম্বর</label><input id="applicationId" aria-controls="recentSuggestions" aria-expanded="false" type="text" required pattern="BGD[A-Za-z0-9]{7,25}" maxlength="28" placeholder="BGD দিয়ে শুরু হওয়া নম্বর" autocomplete="off" spellcheck="false" autocapitalize="characters" autocorrect="off"></div><div class="field"><label for="passportNo">পাসপোর্ট নম্বর</label><div class="input-wrap"><input id="passportNo" aria-controls="recentSuggestions" aria-expanded="false" type="text" required pattern="[A-Za-z0-9]{5,20}" maxlength="20" placeholder="পাসপোর্টে থাকা নম্বর" autocomplete="off" autocapitalize="characters" autocorrect="off"><button class="eye" type="button" id="togglePassport" hidden tabindex="-1" aria-label="পাসপোর্ট নম্বর দেখান">দেখুন</button></div></div></div><section id="recentSuggestions" class="suggestion-panel hidden" aria-label="আগে চেক করা নম্বর"><div class="suggestion-heading"><strong>সাম্প্রতিক অনুসন্ধান</strong><button id="clearRecents" class="clear-recents" type="button" hidden>সব মুছুন</button></div><div id="recentSuggestionsList" class="suggestion-list"></div><p class="suggestion-note" hidden>এই ব্রাউজারে রাখা সর্বশেষ ৮টি নম্বরের জোড়া</p></section></div><div class="actions"><button type="button" class="btn secondary" id="newApplication">ঘর খালি করুন</button><button class="btn primary" type="submit" id="checkBtn">ক্যাপচা প্রস্তুত করুন</button></div><p class="status-line" id="formFeedback" role="status"></p></form></section><section id="reviewStage" class="card review-card hidden"><div class="panel-heading"><span class="panel-icon" aria-hidden="true">✓</span><div><h2>ক্যাপচা ঠিক আছে কি না দেখুন</h2><p>ছবির সঙ্গে লেখা মিলিয়ে নিন। ভুল হলে ঠিক করুন।</p></div></div><div class="review-summary"><span>BGD নম্বর: <strong id="reviewApplication"></strong></span><span>পাসপোর্ট নম্বর: <strong id="reviewPassport"></strong></span><button type="button" class="edit" id="editDetails">তথ্য বদলান</button></div><form id="captchaForm"><div id="captchaPanel"><div class="captcha-sources" id="captchaSources"></div></div><div class="actions"><button class="btn primary" type="submit" id="confirmBtn">ঠিক আছে, ফলাফল দেখুন</button></div><p class="status-line" id="reviewFeedback" role="status"></p></form></section><section id="resultStage" class="result-window hidden" aria-labelledby="resultHeading"><div class="result-intro"><div><h2 id="resultHeading">আপনার আবেদনের ফলাফল</h2><p>ভিসার সিদ্ধান্ত ও পাসপোর্টের অগ্রগতি</p></div></div><section class="results" id="resultsSection" aria-label="চেকের ফলাফল" aria-live="polite"><article class="card result-card" id="visaResult"></article><article class="card result-card" id="ivacResult"></article></section><div id="deliveryDock" class="delivery-dock" aria-live="polite"></div><div class="retry-row"><button class="btn secondary hidden" id="retryCaptcha" type="button">আবার চেক করুন</button></div><div class="result-actions result-actions-bottom" aria-label="ফলাফল ব্যবস্থাপনা"><button type="button" class="btn secondary" id="resultNewApplication">অন্য ফাইলের স্ট্যাটাস দেখুন</button><button type="button" class="btn primary" id="saveResults" disabled>↓ ছবি সংরক্ষণ করুন</button></div><p id="saveFeedback" class="status-line" role="status"></p></section></div></main><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1553,6 +1576,29 @@ function statusArtwork(source,r,caution=false){
  };
  return '<span class="status-artwork status-artwork--'+kind+'" aria-hidden="true"><span class="status-halo"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+drawings[kind]+'</svg></span>';
 }
+
+const loadingMessages={
+ visa:['ভিসা পোর্টালে যোগাযোগ করা হচ্ছে…','আপনার আবেদনের তথ্য পাঠানো হচ্ছে…','পোর্টালের উত্তরের অপেক্ষা করা হচ্ছে…','সাধারণত কয়েক সেকেন্ড লাগে। পেজ বন্ধ করবেন না।'],
+ ivac:['আইভ্যাকের তথ্যভান্ডারে যোগাযোগ করা হচ্ছে…','পাসপোর্টের অবস্থা খোঁজা হচ্ছে…','উত্তরের অপেক্ষা করা হচ্ছে…','সাধারণত কয়েক সেকেন্ড লাগে। পেজ বন্ধ করবেন না।']
+};
+let loadingTick=null,loadingIndex=0;
+function loadingMarkup(source,heading){
+ const steps=source==='ivac'?'<div class="vd-skel-steps" aria-hidden="true"><b></b><s></s><b></b><s></s><b></b><s></s><b></b></div>':'<div class="vd-skel" aria-hidden="true"><i></i><i></i></div>';
+ return '<section class="vd-load" data-source="'+source+'" role="status" aria-busy="true" aria-label="'+heading+' — তথ্য আনা হচ্ছে">'
+  +'<div class="vd-load-head"><span class="vd-spinner" aria-hidden="true"></span><strong>'+heading+'</strong></div>'
+  +'<h3>সর্বশেষ তথ্য যাচাই করা হচ্ছে</h3>'
+  +'<p class="vd-load-msg" data-vd-msg="'+source+'">'+loadingMessages[source][0]+'</p>'
+  +'<div class="vd-load-bar" aria-hidden="true"><i></i></div>'+steps+'</section>';
+}
+function startLoadingTicker(){
+ if(loadingTick)return;loadingIndex=0;
+ loadingTick=setInterval(()=>{
+  const els=document.querySelectorAll('[data-vd-msg]');
+  if(!els.length){clearInterval(loadingTick);loadingTick=null;return;}
+  loadingIndex++;
+  els.forEach(el=>{const list=loadingMessages[el.dataset.vdMsg]||loadingMessages.visa;el.classList.remove('in');void el.offsetWidth;el.textContent=list[Math.min(loadingIndex,list.length-1)];el.classList.add('in');});
+ },2600);
+}
 function renderResult(source){
  const r=current[source],error=errors[source],info=r?explain(source,r):null,caution=collectionNeedsReview();
  const card=$(source+'Result');
@@ -1566,6 +1612,7 @@ function renderResult(source){
  const heading=source==='visa'?'ভিসা পোর্টালের অবস্থা':'আইভ্যাকের পাসপোর্টের অবস্থা';
  const tone=error?'bad':!r?'wait':caution?'warn':source==='visa'&&r.stage==='attention'?'bad':source==='visa'&&['success','granted_printed'].includes(r.stage)?'good':source==='ivac'&&r.stage==='delivered'?'good':source==='ivac'&&r.stage==='ready'?'good':'warn';
  const glyph=tone==='good'?'✓':tone==='bad'?'!':tone==='wait'?'…':'•';
+ if(busy&&!r&&!error){if(card.querySelector('.vd-load'))return;card.innerHTML=loadingMarkup(source,heading);startLoadingTicker();return;}
  let title='';let description='';
  if(busy&&!r&&!error){title='সর্বশেষ তথ্য যাচাই করা হচ্ছে';description='মূল পোর্টাল থেকে ফলাফল আনা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।';}
  else if(r){title=info.title;description=shortMeaning(source,r);}
@@ -1876,7 +1923,7 @@ $('captchaSources').addEventListener('click',async e=>{const button=e.target.clo
 $('captchaForm').addEventListener('submit',async e=>{
  e.preventDefault();if(busy)return;const sources=Object.keys(sessions).filter(source=>!current[source]);if(!sources.length)return;const expired=sources.filter(source=>sessions[source].expiresAt<Date.now());if(expired.length){$('reviewFeedback').textContent='আগের ক্যাপচাটির সময় শেষ হয়েছে। নতুন ক্যাপচাটি মিলিয়ে আবার নিশ্চিত করুন।';await prepareForReview(expired);return;}
  const missing=sources.find(source=>!$('code-'+source)?.value.trim());if(missing){$('reviewFeedback').textContent='ছবির লেখাটি পূরণ করুন।';$('code-'+missing)?.focus();return;}
- const d=details();rememberDetails(d);$('reviewFeedback').textContent='';beginProgress('status',sources);setBusy(true,'ফলাফল আনা হচ্ছে…');setPhase('result');for(const source of Object.keys(sourceInfo)){if(!sessions[source]&&!current[source])errors[source]||='এই ক্যাপচাটি পাওয়া যায়নি। আবার চেষ্টা করুন।';renderResult(source);}
+ const d=details();rememberDetails(d);$('reviewFeedback').textContent='';sources.forEach(src=>{delete errors[src];});beginProgress('status',sources);setBusy(true,'ফলাফল আনা হচ্ছে…');setPhase('result');$('resultStage').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});for(const source of Object.keys(sourceInfo)){if(!sessions[source]&&!current[source])errors[source]||='এই ক্যাপচাটি পাওয়া যায়নি। আবার চেষ্টা করুন।';renderResult(source);}
  const retry=[];
  try{await Promise.all(sources.map(async source=>{try{const data=await post('/api/check-status',{source,applicationId:d.applicationId,passportNo:d.passportNo,captcha:$('code-'+source).value.trim(),token:sessions[source].token});if(!data.result?.stage)throw new Error('ফলাফলের তথ্য নেই।');delete sessions[source];current[source]={...data.result,applicationId:d.applicationId};if(data.result.applicantName)rememberDetails(d,data.result.applicantName);delete errors[source];}catch(err){errors[source]=friendlyError(err);delete sessions[source];retry.push(source);}finally{advanceProgress(source,'status','মূল উৎসের উত্তর পাওয়া যাচ্ছে…');Object.keys(sourceInfo).forEach(renderResult);}}));}
  finally{finishProgress('চেক শেষ হয়েছে। নিচে ফলাফল দেখুন।');setBusy(false);Object.keys(sourceInfo).forEach(renderResult);$('retryCaptcha').classList.toggle('hidden',!Object.keys(errors).length);$('resultStage').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
