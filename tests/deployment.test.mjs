@@ -14,7 +14,7 @@ try{
  // Simulate Vercel moving JS modules away from the explicitly included HTML.
  mkdirSync(join(dir,'bundle'));mkdirSync(join(dir,'src'));
  writeFileSync(join(dir,'package.json'),JSON.stringify({type:'module'}));
- for(const name of ['worker.js','handler.js','vision.js','ocr-space.js','gemini.js','ocr-config.js','cookies.js'])copyFileSync(new URL('src/'+name,root),join(dir,'bundle',name));
+ for(const name of ['worker.js','handler.js','vision.js','ocr-space.js','gemini.js','ocr-config.js','cookies.js','turnstile.js','search-security.js'])copyFileSync(new URL('src/'+name,root),join(dir,'bundle',name));
  copyFileSync(new URL('src/index.html',root),join(dir,'src','index.html'));
  run(`
   import assert from 'node:assert/strict';

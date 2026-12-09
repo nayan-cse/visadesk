@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {handle} from '../src/handler.js';
+import worker from '../src/worker.js';
+import {issueGrant,readGrant,acquire,release} from '../src/search-security.js';
+const env={SESSION_ENCRYPTION_KEY:randomBytes(32).toString('base64url'),TURNSTILE_SITE_KEY:'mock-site',TURNSTILE_SECRET_KEY:'mock-secret',VERCEL:'1'};
+const host='https://visabd.vercel.app',details={applicationId:'BGDTEST123456',passportNo:'TEST12345'};
+const realFetch=globalThis.fetch,realWorker=worker.fetch;let cf=0,upstream=0,hold,entered;const tokens=new Set();
+const call=(path,body,cookie='',grant='',extra={})=>handle(new Request(host+path,{method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json'}:{}),...(cookie?{Cookie:cookie}:{}),...(grant?{'X-VisaDesk-Search-Grant':grant}:{}),...extra},...(body?{body:JSON.stringify(body)}:{})}),env);
+const session=()=>`visadesk_session=${randomBytes(32).toString('hex')}`;
+try{
+ globalThis.fetch=async(url,options)=>{assert.equal(url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');cf++;const {response}=JSON.parse(options.body);if(tokens.has(response)||response==='invalid')return Response.json({success:false});tokens.add(response);return Response.json({success:true,hostname:response==='badhost'?'other.invalid':'visabd.vercel.app',action:response==='badaction'?'other':'visadesk_entry'});};
+ const home=await call('/');assert.equal(home.status,200);const cookie=home.headers.get('set-cookie').split(';')[0];assert(home.headers.get('set-cookie').includes('HttpOnly'));assert((await home.text()).includes('data-human-mode="required"'));
+ worker.fetch=async(req)=>{upstream++;assert.match(req.headers.get('x-visadesk-search-id'),/^[a-f0-9]{32}$/);if(hold&&new URL(req.url).pathname==='/api/prepare'&&(await req.json()).source==='visa'){entered();await hold;}return Response.json({ok:true});};
+ const start=(token,c=cookie,d=details)=>call('/api/track?action=verify-human',{...d,token},c);
+ assert.equal((await call('/api/prepare',{source:'visa'},cookie)).status,403);
+ assert.equal((await call('/api/track?action=prepare',{source:'visa'},cookie,'',{'X-VisaDesk-Search-Id':'forged'})).status,403);
+ assert.equal((await start('invalid')).status,403);assert.equal((await start('badhost')).status,403);assert.equal((await start('badaction')).status,403);assert.equal((await start('nosession','')).status,403);
+ assert.equal(upstream,0);const first=await start('first');assert.equal(first.status,200);const data=await first.json();assert.equal(data.cooldown,10);assert.equal(data.expiresIn,900);const grant=data.grant;
+ assert.equal((await start('first')).status,403);const second=await start('second');assert.equal(second.status,429);assert.equal(second.headers.get('Retry-After'),'10');
+ assert.equal((await call('/api/prepare',{source:'visa'},session(),grant)).status,403);
+ assert.equal((await call('/api/prepare',{source:'visa'},cookie,grant.slice(0,-1)+(grant.endsWith('0')?'1':'0'))).status,403);
+ const expired=issueGrant(cookie.split('=')[1],details,env,Date.now()-901000);assert.equal(readGrant(expired,cookie.split('=')[1],env),null);assert.equal((await call('/api/prepare',{source:'visa'},cookie,expired)).status,403);
+ let unblock;hold=new Promise(r=>unblock=r);const enteredPromise=new Promise(r=>entered=r);const pending=call('/api/prepare',{source:'visa'},cookie,grant);await enteredPromise;
+ assert.equal((await call('/api/track?action=prepare',{source:'visa'},cookie,grant)).status,429);
+ assert.equal((await call('/api/prepare',{source:'ivac'},cookie,grant)).status,200);unblock();await pending;hold=null;
+ assert.equal((await call('/api/prepare',{source:'visa'},cookie,grant)).status,429);
+ const b={source:'visa',token:'captcha-one',...details,captcha:'abcd'};
+ assert.equal((await call('/api/read-captcha',b,cookie,grant)).status,200);assert.equal((await call('/api/read-captcha',b,cookie,grant)).status,429);
+ assert.equal((await call('/api/check-status',{...b,passportNo:'DIFFERENT'},cookie,grant)).status,403);
+ assert.equal((await call('/api/check-status',b,cookie,grant)).status,200);assert.equal((await call('/api/check-status',b,cookie,grant)).status,429);
+ assert.equal((await call('/api/check-status',{...b,source:'ivac'},cookie,grant)).status,200);
+ assert.equal((await call('/api/check-status',b,cookie,grant,{Origin:'https://other.invalid'})).status,403);
+ assert.equal((await handle(new Request(host+'/api/config'),{...env,TURNSTILE_SECRET_KEY:''})).status,503);
+ const c2=session();const third=await start('third',c2);assert.equal(third.status,200);assert.equal(cf,6);const g2=(await third.json()).grant;worker.fetch=async()=>Response.json({result:{stage:'processing'}});assert.equal((await call('/api/check-status',b,c2,g2)).status,200);assert.equal((await call('/api/prepare',{source:'visa'},c2,g2)).status,403);assert.equal((await call('/api/prepare',{source:'ivac'},c2,g2)).status,200);
+ // Mock Redis's atomic SET NX / compare-and-delete contract, without real credentials.
+ const store=new Map();const shared={...env,UPSTASH_REDIS_REST_URL:'https://redis.invalid',UPSTASH_REDIS_REST_TOKEN:'mock'};
+ globalThis.fetch=async(url,o)=>{assert.equal(url,'https://redis.invalid');const a=JSON.parse(o.body);if(a[0]==='SET'){if(store.has(a[1]))return Response.json({result:null});store.set(a[1],a[2]);return Response.json({result:'OK'});}assert.equal(a[0],'EVAL');if(store.get(a[3])===a[4])store.delete(a[3]);return Response.json({result:1});};
+ const locks=await Promise.all([acquire(shared,'test',['same'],10),acquire(shared,'test',['same'],10)]);assert.equal(locks.filter(Boolean).length,1);await release(shared,locks.find(Boolean));assert(await acquire(shared,'test',['same'],10));
+ console.log('PASS: new search verification, invalid/expired/tampered grant, legacy/direct API gate, token replay, cooldown 429, parallel distinct sources, duplicate request locks, details binding, separate sessions, Redis atomic contract.');
+}finally{globalThis.fetch=realFetch;worker.fetch=realWorker;}
