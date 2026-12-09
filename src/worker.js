@@ -141,6 +141,7 @@ export function parseForm(html,url,source){
 export function interpret(html,source){
  const visible=sourceVisibleHtml(html);
  const text=plain(visible);
+ if(source==='visa'&&/\bdetails\s+entered\s+by\s+you\s+could\s+not\s+be\s+found\b/i.test(text))throw failure('আপনার দেওয়া তথ্য পাওয়া যায়নি। আপনার ফাইলের তথ্য এখনো ভারতীয় সাইটে আপডেট হয়নি','VISA_DETAILS_NOT_FOUND');
  if(/no\s+(?:record|data|result)s?\s+(?:was\s+)?found|record\s+not\s+found/i.test(text))throw failure('এই নম্বরে তথ্য পাওয়া যায়নি। আবেদন ও পাসপোর্ট নম্বর মিলিয়ে দেখুন।','NO_RECORD');
  // Generic instructions such as "enter a valid captcha" are not failures.
  // Keep the source's actual IVAC error ("Status: * Plase enter correct code").
