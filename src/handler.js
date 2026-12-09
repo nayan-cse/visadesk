@@ -1,5 +1,6 @@
 import {randomBytes, createHash, timingSafeEqual} from 'node:crypto';
 import worker from './worker.js';
+import {turnstileSettings,humanVerified,humanCookie,validateHuman,trackerWithHumanVerification} from './turnstile.js';
 const compare = (a,b) => timingSafeEqual(createHash('sha256').update(a).digest(),createHash('sha256').update(b).digest());
 const error = (message,status,code='SERVER_SETUP') => new Response(JSON.stringify({error:message,code}),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 export async function handle(request, env=process.env, path=new URL(request.url).pathname) {
@@ -7,7 +8,7 @@ export async function handle(request, env=process.env, path=new URL(request.url)
   // All browser steps use one Vercel function. Legacy URLs remain compatible.
   if(path==='/api/track'){
    const action=new URL(request.url).searchParams.get('action');
-   if(!['prepare','read-captcha','check-status','config'].includes(action))return error('অনুরোধের তথ্য গ্রহণযোগ্য নয়।',400,'INVALID_INPUT');
+   if(!['prepare','read-captcha','check-status','config','verify-human'].includes(action))return error('অনুরোধের তথ্য গ্রহণযোগ্য নয়।',400,'INVALID_INPUT');
    path='/api/'+action;
   }
   if (!!env.APP_USERNAME !== !!env.APP_PASSWORD) return error('সার্ভারের লগইন সেটআপ অসম্পূর্ণ।',503);
@@ -30,10 +31,25 @@ export async function handle(request, env=process.env, path=new URL(request.url)
    body=await request.text();
    if(Buffer.byteLength(body)>40000)return error('Request too large',413);
   }
+  const settings=turnstileSettings(env);
+  if(settings.required&&!settings.ready)return error('নিরাপত্তা যাচাইকরণের সার্ভার সেটআপ অসম্পূর্ণ।',503,'HUMAN_SETUP');
+  if(path==='/api/verify-human'){
+   if(request.method!=='POST')return error('Method not allowed',405);
+   if(!settings.ready)return error('নিরাপত্তা যাচাইকরণ চালু নেই।',503,'HUMAN_SETUP');
+   if(!cookie)return error('সেশন পাওয়া যায়নি। পেইজটি রিফ্রেশ করুন।',403,'HUMAN_REQUIRED');
+   if(!/^application\/json(?:;|$)/i.test(headers.get('content-type')||''))return error('অনুরোধ গ্রহণযোগ্য নয়।',415,'INVALID_INPUT');
+   let token;try{token=JSON.parse(body)?.token;}catch{return error('অনুরোধ গ্রহণযোগ্য নয়।',400,'INVALID_INPUT');}
+   try{if(!await validateHuman(token,env,url.hostname))return error('মানব যাচাইকরণ সফল হয়নি। আবার চেষ্টা করুন।',403,'HUMAN_INVALID');}
+   catch{return error('যাচাইকরণ সেবায় সাময়িক সমস্যা। আবার চেষ্টা করুন।',503,'HUMAN_UNAVAILABLE');}
+   return new Response(JSON.stringify({verified:true}),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Set-Cookie':humanCookie(session,env,url.protocol==='https:')}});
+  }
+  const needsVerification=settings.required&&!humanVerified(headers,cookie,env);
+  if(needsVerification&&path.startsWith('/api/'))return error('মানব যাচাইকরণ সম্পন্ন করুন।',403,'HUMAN_REQUIRED');
   const forwarded=new Request(url,{method:request.method==='HEAD'?'GET':request.method,headers,body});
   // The home response establishes the browser cookie, as in the earlier flow.
-  // A direct first prepare request is also accepted and receives its cookie.
-  const response=await worker.fetch(forwarded,env);
+  // Direct first prepare remains available only in unconfigured local development.
+  let response=await worker.fetch(forwarded,env);
+  if(path==='/'&&settings.ready&&response.ok)response=await trackerWithHumanVerification(response,settings.site,!needsVerification);
   const out=new Headers(response.headers);out.set('X-Frame-Options','DENY');
   if(!cookie)out.append('Set-Cookie',`visadesk_session=${session}; Path=/; HttpOnly; SameSite=Strict; Max-Age=86400${url.protocol==='https:'?'; Secure':''}`);
   return new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers:out});
