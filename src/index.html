@@ -1637,6 +1637,54 @@ html.vd-locked,html.vd-locked body{overflow:hidden!important}
 .community-link:hover strong{text-decoration:underline}
 @media(max-width:650px){.community-footer{margin-top:12px;font-size:11.5px}.community-link{gap:6px}}
 </style>
+<style>
+/* Visa retry notice: scoped styles override the compact result-card rules. */
+.result-window #visaResult .portal-status-card .visa-retry-message,
+.result-window #visaResult .portal-status-card .visa-retry-note{
+  display:block!important; width:100%; max-width:100%; min-width:0;
+  white-space:normal!important; overflow-wrap:break-word; word-break:normal;
+  text-align:left!important; font-family:'Noto Sans Bengali','DM Sans',sans-serif;
+  letter-spacing:normal!important; height:auto!important;
+}
+.result-window #visaResult .portal-status-card .visa-retry-message{
+  margin:7px 0 0!important; font-size:14px!important; line-height:1.8!important;
+  color:var(--ink)!important;
+}
+.result-window #visaResult .portal-status-card .visa-retry-note{
+  margin:9px 0 0!important; padding:8px 0 0!important;
+  border-top:1px solid rgba(181,66,72,.20);
+  font-size:12px!important; line-height:1.75!important; color:var(--muted)!important;
+}
+.result-window #visaResult .visa-retry-message strong,
+.result-window #visaResult .visa-retry-note strong{font-weight:700; font-size:inherit!important; color:inherit!important; white-space:normal!important}
+@media(max-width:480px){
+  .result-window #visaResult .portal-status-card .visa-retry-message{font-size:13px!important;line-height:1.85!important}
+  .result-window #visaResult .portal-status-card .visa-retry-note{font-size:11.5px!important;line-height:1.8!important}
+}
+</style>
+<style id="motion-stability-final">
+/* Preserve the compact typography, dimensions and result layout. */
+#entryStage:not(.hidden),#reviewStage:not(.hidden),#resultStage:not(.hidden){animation:vd-stage-in .23s ease-out both!important;}
+#entryStage .form-card,#reviewStage .review-card,#resultStage .result-window,#resultStage .result-card,#resultStage .portal-status-card,#resultStage .delivery-tracker{animation:none!important;}
+@keyframes vd-stage-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#resultSearch:not([hidden]){animation:vd-search-in .14s ease-out both;}
+@keyframes vd-search-in{from{opacity:0}to{opacity:1}}
+#app[data-phase="result"] #operationPanel{display:none!important;}
+#app .btn{transition:transform .15s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease!important;}
+#app .btn:disabled{animation:none!important;transform:none!important;}
+#app .btn:not(:disabled):active{transform:scale(.985)!important;}
+.btn,.refresh,.edit,.applicant-visibility{touch-action:manipulation;}
+.result-window,.result-window .results,.delivery-dock,.delivery-dock .delivery-tracker,.delivery-dock .applicant-value{min-width:0!important;max-width:100%!important;}
+.delivery-dock .applicant-value{overflow-wrap:anywhere!important;white-space:normal!important;}
+.tracker-progress .tracker-progress-bar>span:first-child{transform-origin:left center;animation:vd-bar-in .45s ease-out both!important;}
+@keyframes vd-bar-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tracker-step-state{animation:none!important;}
+.tracker-step-state:after{animation:none!important;}
+.tracker-step.done.to-active:after{animation:none!important;}
+body::before,.orb{animation:none!important;will-change:auto!important;}
+@media(hover:none){#app .btn:hover:not(:disabled),.source-box:hover{transform:none!important;}.btn.primary:before{display:none!important;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+</style>
 </head><body><div id="resultSearch" role="status" aria-label="ফলাফল খোঁজা হচ্ছে" hidden><div class="vd-wifi" aria-hidden="true"><svg class="circle-outer" viewBox="0 0 86 86"><circle class="back" cx="43" cy="43" r="40"></circle><circle class="front" cx="43" cy="43" r="40"></circle></svg><svg class="circle-middle" viewBox="0 0 60 60"><circle class="back" cx="30" cy="30" r="27"></circle><circle class="front" cx="30" cy="30" r="27"></circle></svg><svg class="circle-inner" viewBox="0 0 34 34"><circle class="back" cx="17" cy="17" r="14"></circle><circle class="front" cx="17" cy="17" r="14"></circle></svg><div class="text" data-text="searching"></div></div></div><main class="shell" id="app" data-phase="entry"><header class="header"><a class="brand" href="/" aria-label="হোম"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></a><div class="vd-marquee" id="captchaMarquee" role="note" aria-label="সাইটের সব কার্যক্রম বিনামূল্যে চলছে, তাই ক্যাপচা অটো লেখায় মাঝে মাঝে ভুল হতে পারে — ক্যাপচা তৈরি হলে ছবির সাথে ভালো করে মিলিয়ে নিন।"><div class="vd-marquee-track" aria-hidden="true"><span>সাইটের সব কার্যক্রম বিনামূল্যে চলছে, তাই ক্যাপচা অটো লেখায় মাঝে মাঝে ভুল হতে পারে — ক্যাপচা তৈরি হলে ছবির সাথে ভালো করে মিলিয়ে নিন।</span><span>সাইটের সব কার্যক্রম বিনামূল্যে চলছে, তাই ক্যাপচা অটো লেখায় মাঝে মাঝে ভুল হতে পারে — ক্যাপচা তৈরি হলে ছবির সাথে ভালো করে মিলিয়ে নিন।</span></div></div><div class="header-actions"><span class="header-note">ভিসা ও পাসপোর্ট ট্র্যাকার</span></div></header><nav class="tool-nav" aria-label="টুলসমূহ"><a href="/" aria-current="page">ভিসা ট্র্যাকার</a><a href="/undertaking">আন্ডারটেকিং ফরম</a></nav><section class="hero" id="introHero" hidden></section><div class="flow-shell"><section id="securityNotice" role="status" aria-live="polite" hidden><span class="security-clock" aria-hidden="true">!</span><div class="security-content"><strong id="securityNoticeTitle"></strong><p id="securityNoticeText"></p><button id="securityRestart" type="button" hidden>আবার চেষ্টা করুন</button></div><button id="securityDismiss" type="button" aria-label="নোটিফিকেশন বন্ধ করুন">×</button></section><nav id="flowSteps" class="stepper" aria-label="চেক করার ধাপ"><div class="flow-step active" id="step-entry"><b>১</b> আবেদনের তথ্য</div><div class="flow-step" id="step-review"><b>২</b> ক্যাপচা যাচাই</div><div class="flow-step" id="step-result"><b>৩</b> ফলাফল</div></nav><section class="operation-panel hidden" id="operationPanel" aria-live="polite" aria-label="চেক করার অগ্রগতি"><div class="operation-icon" id="operationIcon" aria-hidden="true">↻</div><div class="operation-content"><div class="operation-top"><strong id="operationTitle"></strong><span id="operationCount"></span></div><p id="operationMessage"></p><div class="operation-track" id="operationTrack" role="progressbar" aria-label="সম্পন্ন চেকের কাজ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="operationFill" style="width:0%"></span></div></div></section><section id="entryStage" class="card form-card"><div class="panel-heading"><span class="panel-icon" aria-hidden="true">▤</span><div><h2>আবেদনের তথ্য দিন</h2><p>আবেদনপত্র ও পাসপোর্ট অনুযায়ী নম্বর লিখুন।</p></div></div><form id="trackingForm"><div class="fields-wrap" id="fieldsWrap"><div class="fields"><div class="field"><label for="applicationId">BGD / আবেদন নম্বর</label><input id="applicationId" aria-controls="recentSuggestions" aria-expanded="false" type="text" required pattern="BGD[A-Za-z0-9]{7,25}" maxlength="28" placeholder="BGD দিয়ে শুরু হওয়া নম্বর" autocomplete="off" spellcheck="false" autocapitalize="characters" autocorrect="off"></div><div class="field"><label for="passportNo">পাসপোর্ট নম্বর</label><div class="input-wrap"><input id="passportNo" aria-controls="recentSuggestions" aria-expanded="false" type="text" required pattern="[A-Za-z0-9]{5,20}" maxlength="20" placeholder="পাসপোর্টে থাকা নম্বর" autocomplete="off" autocapitalize="characters" autocorrect="off"><button class="eye" type="button" id="togglePassport" hidden tabindex="-1" aria-label="পাসপোর্ট নম্বর দেখান">দেখুন</button></div></div></div><section id="recentSuggestions" class="suggestion-panel hidden" aria-label="আগে চেক করা নম্বর"><div class="suggestion-heading"><strong>সাম্প্রতিক অনুসন্ধান</strong><button id="clearRecents" class="clear-recents" type="button" hidden>সব মুছুন</button></div><div id="recentSuggestionsList" class="suggestion-list"></div><p class="suggestion-note" hidden>এই ব্রাউজারে রাখা সর্বশেষ ৮টি নম্বরের জোড়া</p></section></div><section id="humanVerification" data-human-mode="off" data-sitekey="" aria-label="Cloudflare নিরাপত্তা যাচাইকরণ"><div id="humanChallenge" class="human-challenge"></div></section><div class="actions"><button type="button" class="btn secondary" id="newApplication">ঘর খালি করুন</button><button class="btn primary" type="submit" id="checkBtn" disabled>ক্যাপচা প্রস্তুত করুন</button></div><p class="status-line" id="formFeedback" role="status"></p></form></section><section id="reviewStage" class="card review-card hidden"><div class="panel-heading"><span class="panel-icon" aria-hidden="true">✓</span><div><h2>ক্যাপচা ঠিক আছে কি না দেখুন</h2><p>ছবির সঙ্গে লেখা মিলিয়ে নিন। ভুল হলে ঠিক করুন।</p></div></div><div class="review-summary"><span>BGD নম্বর: <strong id="reviewApplication"></strong></span><span>পাসপোর্ট নম্বর: <strong id="reviewPassport"></strong></span><button type="button" class="edit" id="editDetails">তথ্য বদলান</button></div><form id="captchaForm"><div id="captchaPanel"><div class="captcha-sources" id="captchaSources"></div></div><div class="actions"><button class="btn primary" type="submit" id="confirmBtn">ঠিক আছে, ফলাফল দেখুন</button></div><p class="status-line" id="reviewFeedback" role="status"></p></form></section><section id="resultStage" class="result-window hidden" aria-labelledby="resultHeading"><div class="result-intro"><div><h2 id="resultHeading">আপনার আবেদনের ফলাফল</h2><p>ভিসার সিদ্ধান্ত ও পাসপোর্টের অগ্রগতি</p></div></div><section class="results" id="resultsSection" aria-label="চেকের ফলাফল" aria-live="polite"><article class="card result-card" id="visaResult"></article><article class="card result-card" id="ivacResult"></article></section><div id="deliveryDock" class="delivery-dock" aria-live="polite"></div><div class="retry-row"><button class="btn secondary hidden" id="retryCaptcha" type="button">আবার চেক করুন</button></div><div class="result-actions result-actions-bottom" aria-label="ফলাফল ব্যবস্থাপনা"><button type="button" class="btn secondary" id="resultNewApplication">অন্য ফাইলের স্ট্যাটাস দেখুন</button><button type="button" class="btn primary" id="saveResults" disabled>↓ ছবি সংরক্ষণ করুন</button></div><p id="saveFeedback" class="status-line" role="status"></p></section></div><footer class="community-footer"><a class="community-link" href="https://www.facebook.com/share/g/1FKdkPtFDt/" target="_blank" rel="noopener noreferrer" aria-label="যেকোনো প্রয়োজনে আমাদের ফেসবুক গ্রুপে যুক্ত হতে পারেন (নতুন ট্যাবে খুলবে)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="currentColor"/><path fill="#fff" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H8V13h2.5v8z"/></svg><span>স্লট সহ যেকোনো প্রয়োজনে আমাদের <strong>ফেসবুক গ্রুপে</strong> যুক্ত হতে পারেন।</span></a></footer></main><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sourceInfo={visa:{name:'ভিসা পোর্টাল',url:'https://indianvisaonline.gov.in/visa/StatusEnquiry'},ivac:{name:'আইভ্যাক',url:'https://www.passtrack.net/regular_passport.php'}};
@@ -1670,7 +1718,7 @@ function date(s){return new Date(s).toLocaleString('bn-BD',{day:'2-digit',month:
 function details(){return {applicationId:$('applicationId').value.trim().toUpperCase(),passportNo:$('passportNo').value.trim().toUpperCase()};}
 const visaDetailsNotFoundMessage='আপনার দেওয়া তথ্য পাওয়া যায়নি। আপনার ফাইলের তথ্য এখনো ভারতীয় সাইটে আপডেট হয়নি';
 function isVisaDetailsNotFound(source){return source==='visa'&&!current[source]&&errors[source]===visaDetailsNotFoundMessage;}
-function friendlyError(e,source){const messages={RATE_LIMITED:'অনুরোধের সীমা অতিক্রম হয়েছে। অপেক্ষার সময় শেষে আবার চেষ্টা করুন।',HUMAN_REQUIRED:'নতুন নিরাপত্তা যাচাই প্রয়োজন। আবেদন নম্বর অক্ষত আছে।',HUMAN_UNAVAILABLE:'নিরাপত্তা যাচাইয়ে সাময়িক সমস্যা। আবার চেষ্টা করুন।',CAPTCHA_INVALID:'মূল সাইট ক্যাপচাটি গ্রহণ করেনি। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',CAPTCHA_REQUIRED:'ছবির লেখাটি পূরণ করুন।',SESSION_EXPIRED:'আগের ছবির সময় শেষ হয়েছে বা সেশন বদলেছে। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',SOURCE_SESSION_EXPIRED:'মূল সাইটে আগের সেশন আর চলছে না। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',VISA_DETAILS_NOT_FOUND:visaDetailsNotFoundMessage,NO_RECORD:'আপনার দেওয়া তথ্য পাওয়া যায়নি। আবেদন ও পাসপোর্ট নম্বর মিলিয়ে দেখুন।',INVALID_INPUT:'আবেদন ও পাসপোর্ট নম্বর ঠিক করে লিখুন।',SOURCE_TIMEOUT:'মূল সাইট সময়মতো সাড়া দেয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_NETWORK:'মূল সাইটের সঙ্গে সংযোগ হয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_UNAVAILABLE:'মূল সাইট এখন সাড়া দিতে পারছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_ACCESS_BLOCKED:'মূল সাইট এই মুহূর্তে অনুরোধ গ্রহণ করছে না। পরে আবার চেষ্টা করুন।',SOURCE_FORM_UNAVAILABLE:'মূল সাইটের চেক করার পেইজ পাওয়া যায়নি। পরে আবার চেষ্টা করুন।',SOURCE_RESULT_MISSING:'মূল সাইট ফলাফলের বদলে ফর্ম ফেরত দিয়েছে। নতুন ছবি নিয়ে আবার চেক করুন।',RESULT_UNRECOGNIZED:'মূল সাইটের উত্তর থেকে ফলাফল নিশ্চিত করা যায়নি। পরে আবার চেক করুন।',SOURCE_IMAGE_UNAVAILABLE:'ছবিটি পাওয়া যায়নি। আবার নতুন ছবি নিন।'};const text=String(e?.message||e||'');if(messages[e?.code])return messages[e.code];if(source==='visa'&&/\bdetails\s+entered\s+by\s+you\s+could\s+not\s+be\s+found\b/i.test(text))return messages.VISA_DETAILS_NOT_FOUND;if(/no\s+(record|data|result)s?\s+(?:was\s+)?found|record\s+not\s+found/i.test(text))return messages.NO_RECORD;if(e?.name==='AbortError'||e?.status===504)return messages.SOURCE_TIMEOUT;if(e?.status>=500||/HTTP\s*[45]\d\d/i.test(text))return messages.SOURCE_UNAVAILABLE;if(/invalid\s*captcha|ক্যাপচা সঠিক হয়নি/i.test(text))return messages.CAPTCHA_INVALID;if(/OCR|ছবির লেখা/i.test(text))return 'ছবির লেখাটি নিজে লিখে মিলিয়ে নিন।';if(/রেকর্ড পাওয়া|no record/i.test(text))return messages.NO_RECORD;if(/Application ID|Passport Number|নম্বর ঠিক/.test(text))return messages.INVALID_INPUT;return 'এই মুহূর্তে ফলাফল আনা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।';}
+function friendlyError(e,source){const messages={RATE_LIMITED:'অনুরোধের সীমা অতিক্রম হয়েছে। অপেক্ষার সময় শেষে আবার চেষ্টা করুন।',HUMAN_REQUIRED:'নতুন নিরাপত্তা যাচাই প্রয়োজন। আবেদন নম্বর অক্ষত আছে।',HUMAN_UNAVAILABLE:'নিরাপত্তা যাচাইয়ে সাময়িক সমস্যা। আবার চেষ্টা করুন।',CAPTCHA_INVALID:'ক্যাপচাটি ভুল হয়েছে। নতুন ছবি নিয়ে আবার ক্যাপচাটি নিশ্চিত করুন।',CAPTCHA_REQUIRED:'ছবির লেখাটি পূরণ করুন।',SESSION_EXPIRED:'আগের ছবির সময় শেষ হয়েছে বা সেশন বদলেছে। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',SOURCE_SESSION_EXPIRED:'মূল সাইটে আগের সেশন আর চলছে না। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',VISA_DETAILS_NOT_FOUND:visaDetailsNotFoundMessage,NO_RECORD:'আপনার দেওয়া তথ্য পাওয়া যায়নি। আবেদন ও পাসপোর্ট নম্বর মিলিয়ে দেখুন।',INVALID_INPUT:'আবেদন ও পাসপোর্ট নম্বর ঠিক করে লিখুন।',SOURCE_TIMEOUT:'মূল সাইট সময়মতো সাড়া দেয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_NETWORK:'মূল সাইটের সঙ্গে সংযোগ হয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_UNAVAILABLE:'মূল সাইট এখন সাড়া দিতে পারছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_ACCESS_BLOCKED:'মূল সাইট এই মুহূর্তে অনুরোধ গ্রহণ করছে না। পরে আবার চেষ্টা করুন।',SOURCE_FORM_UNAVAILABLE:'মূল সাইটের চেক করার পেইজ পাওয়া যায়নি। পরে আবার চেষ্টা করুন।',SOURCE_RESULT_MISSING:'মূল সাইট ফলাফলের বদলে ফর্ম ফেরত দিয়েছে। নতুন ছবি নিয়ে আবার চেক করুন।',RESULT_UNRECOGNIZED:'মূল সাইটের উত্তর থেকে ফলাফল নিশ্চিত করা যায়নি। পরে আবার চেক করুন।',SOURCE_IMAGE_UNAVAILABLE:'ছবিটি পাওয়া যায়নি। আবার নতুন ছবি নিন।'};const text=String(e?.message||e||'');if(messages[e?.code])return messages[e.code];if(source==='visa'&&/\bdetails\s+entered\s+by\s+you\s+could\s+not\s+be\s+found\b/i.test(text))return messages.VISA_DETAILS_NOT_FOUND;if(/no\s+(record|data|result)s?\s+(?:was\s+)?found|record\s+not\s+found/i.test(text))return messages.NO_RECORD;if(e?.name==='AbortError'||e?.status===504)return messages.SOURCE_TIMEOUT;if(e?.status>=500||/HTTP\s*[45]\d\d/i.test(text))return messages.SOURCE_UNAVAILABLE;if(/invalid\s*captcha|ক্যাপচা সঠিক হয়নি/i.test(text))return messages.CAPTCHA_INVALID;if(/OCR|ছবির লেখা/i.test(text))return 'ছবির লেখাটি নিজে লিখে মিলিয়ে নিন।';if(/রেকর্ড পাওয়া|no record/i.test(text))return messages.NO_RECORD;if(/Application ID|Passport Number|নম্বর ঠিক/.test(text))return messages.INVALID_INPUT;return 'এই মুহূর্তে ফলাফল আনা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।';}
 function statusArtwork(source,r,caution=false){
  const approved=source==='visa'&&['success','granted_printed','granted_not_printed'].includes(r.stage);
  const kind=caution?'review':approved?'approved':source==='ivac'&&r.stage==='delivered'?'delivered':source==='ivac'&&r.stage==='ready'?'ready':r.stage==='processing'?'processing':r.stage==='attention'?'attention':'received';
@@ -1710,6 +1758,7 @@ function startLoadingTicker(){
 }
 
 function setResultSearching(active){
+ if(!active&&loadingTick!==null){clearInterval(loadingTick);loadingTick=null;}
  $('resultSearch').hidden=!active;
  $('app').inert=active;
  document.documentElement.classList.toggle('vd-locked',active);
@@ -1732,8 +1781,14 @@ function renderResult(source){
  if(busy&&!r&&!error){title='সর্বশেষ তথ্য যাচাই করা হচ্ছে';description='মূল পোর্টাল থেকে ফলাফল আনা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।';}
  else if(r){title=info.title;description=shortMeaning(source,r);}
  else{title=isVisaDetailsNotFound(source)?'':'ফলাফল পাওয়া যায়নি';description=error||'এই মুহূর্তে ফলাফল আনা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।';}
+ // Show the requested retry guidance in the actual visa result renderer.
+ const visaRetry=source==='visa'&&!r&&!busy&&!isVisaDetailsNotFound(source);
+ const captchaIssue=/ক্যাপচা|নতুন ছবি|আগের ছবি|সেশন/.test(error||'');
+ const retryMessage=captchaIssue?'আপনার দেওয়া ক্যাপচা কোডটি ভুল হতে পারে। অনুগ্রহ করে <strong>‘আবার চেক করুন’</strong> বাটনে ক্লিক করে সঠিক ক্যাপচা দিয়ে পুনরায় চেষ্টা করুন।':esc(description);
+ const retryGuidance='<p class="visa-retry-message">'+retryMessage+'</p>'
+  +'<p class="visa-retry-note"><strong>গুরুত্বপূর্ণ তথ্য:</strong> এই ফলাফলটি ছাড়া ভিসার অবস্থা নিশ্চিত করা সম্ভব নয়।</p>';
  const meta=r?'<div class="portal-status-meta"><span>ফলাফল দেখার সময়: '+esc(date(r.checkedAt))+'</span></div>':'';
- const markup='<section class="portal-status-card tone-'+tone+'"><div class="portal-status-heading"><span class="portal-status-icon" aria-hidden="true">'+glyph+'</span><strong>'+heading+'</strong></div>'+(title?'<h3>'+esc(title)+'</h3>':'')+'<p>'+esc(description)+'</p>'+meta+'</section>';
+ const markup='<section class="portal-status-card tone-'+tone+'"><div class="portal-status-heading"><span class="portal-status-icon" aria-hidden="true">'+glyph+'</span><strong>'+heading+'</strong></div>'+(title?'<h3>'+esc(title)+'</h3>':'')+(visaRetry?retryGuidance:'<p>'+esc(description)+'</p>')+meta+'</section>';
  card.innerHTML=markup;
 }
 
@@ -2034,7 +2089,7 @@ async function readCaptcha(source,data){
 }
 
 
-function setPhase(next){phase=next;closeRecentSuggestions();if(next==='entry')$('operationPanel').classList.add('hidden');$('introHero').classList.toggle('hidden',next==='result');$('flowSteps').classList.toggle('hidden',next==='result');$('saveFeedback').textContent='';$('app').dataset.phase=next;for(const name of ['entry','review','result'])$(name+'Stage').classList.toggle('hidden',name!==next);for(const [i,name] of ['entry','review','result'].entries()){$('step-'+name).classList.toggle('active',name===next);$('step-'+name).classList.toggle('complete',i<['entry','review','result'].indexOf(next));}$('resultsSection').classList.toggle('hidden',next!=='result');updateSaveState();if(next==='entry')warmHuman();}
+function setPhase(next){const changed=phase!==next;phase=next;closeRecentSuggestions();if(next!=='review')$('operationPanel').classList.add('hidden');$('introHero').classList.toggle('hidden',next==='result');$('flowSteps').classList.toggle('hidden',next==='result');$('saveFeedback').textContent='';$('app').dataset.phase=next;for(const name of ['entry','review','result'])$(name+'Stage').classList.toggle('hidden',name!==next);for(const [i,name] of ['entry','review','result'].entries()){$('step-'+name).classList.toggle('active',name===next);$('step-'+name).classList.toggle('complete',i<['entry','review','result'].indexOf(next));}$('resultsSection').classList.toggle('hidden',next!=='result');updateSaveState();if(changed)window.scrollTo({top:0,behavior:'instant'});if(next==='entry')warmHuman();}
 
 // A fresh Cloudflare token is redeemed for each new search, not each internal request.
 const humanPanel=$('humanVerification');
@@ -2068,7 +2123,9 @@ function scrollReviewIntoView(){
  if(phase!=='review'||!matchMedia('(max-width:820px)').matches)return;
  const btn=$('confirmBtn');if(!btn||btn.disabled)return;
  const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ const run=operationRun;
  setTimeout(()=>requestAnimationFrame(()=>{
+  if(phase!=='review'||busy||btn.disabled||run!==operationRun||document.activeElement?.matches('.captcha-area input'))return;
   const boxes=[...document.querySelectorAll('#captchaSources .source-box')];if(!boxes.length)return;
   const vh=window.innerHeight,btnTop=btn.getBoundingClientRect().top;
   // The confirm button may be sticky at the bottom, so keep the captchas above it.
@@ -2089,16 +2146,17 @@ $('captchaSources').addEventListener('click',async e=>{const button=e.target.clo
 $('captchaForm').addEventListener('submit',async e=>{
  e.preventDefault();if(busy||Date.now()<rateUntil||securityExpired)return;const sources=Object.keys(sessions).filter(source=>!current[source]);if(!sources.length)return;const expired=sources.filter(source=>sessions[source].expiresAt<Date.now());if(expired.length){$('reviewFeedback').textContent='আগের ক্যাপচাটির সময় শেষ হয়েছে। নতুন ক্যাপচাটি মিলিয়ে আবার নিশ্চিত করুন।';await prepareForReview(expired);return;}
  const missing=sources.find(source=>!$('code-'+source)?.value.trim());if(missing){$('reviewFeedback').textContent='ছবির লেখাটি পূরণ করুন।';$('code-'+missing)?.focus();return;}
- const d=details();rememberDetails(d);$('reviewFeedback').textContent='';sources.forEach(src=>{delete errors[src];});beginProgress('status',sources);setBusy(true,'ফলাফল আনা হচ্ছে…');setResultSearching(true);for(const source of Object.keys(sourceInfo)){if(!sessions[source]&&!current[source])errors[source]||='এই ক্যাপচাটি পাওয়া যায়নি। আবার চেষ্টা করুন।';renderResult(source);}
- const retry=[];
- try{await Promise.all(sources.map(async source=>{try{const data=await post('/api/check-status',{source,applicationId:d.applicationId,passportNo:d.passportNo,captcha:$('code-'+source).value.trim(),token:sessions[source].token});if(!data.result?.stage)throw new Error('ফলাফলের তথ্য নেই।');delete sessions[source];current[source]={...data.result,applicationId:d.applicationId};if(data.result.applicantName)rememberDetails(d,data.result.applicantName);delete errors[source];}catch(err){errors[source]=friendlyError(err,source);delete sessions[source];retry.push(source);}finally{advanceProgress(source,'status','মূল উৎসের উত্তর পাওয়া যাচ্ছে…');}}));}
- finally{finishProgress('চেক শেষ হয়েছে। নিচে ফলাফল দেখুন।');setBusy(false);Object.keys(sourceInfo).forEach(renderResult);setPhase('result');setResultSearching(false);$('retryCaptcha').classList.toggle('hidden',isVisaDetailsNotFound('visa')||!Object.keys(errors).length);$('resultStage').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+ const d=details();rememberDetails(d);$('reviewFeedback').textContent='';sources.forEach(src=>{delete errors[src];});beginProgress('status',sources);setBusy(true,'ফলাফল আনা হচ্ছে…');setResultSearching(true);const retry=[];
+ try{for(const source of Object.keys(sourceInfo)){if(!sessions[source]&&!current[source])errors[source]||='এই ক্যাপচাটি পাওয়া যায়নি। আবার চেষ্টা করুন।';renderResult(source);}
+ await Promise.all(sources.map(async source=>{try{const data=await post('/api/check-status',{source,applicationId:d.applicationId,passportNo:d.passportNo,captcha:$('code-'+source).value.trim(),token:sessions[source].token});if(!data.result?.stage)throw new Error('ফলাফলের তথ্য নেই।');delete sessions[source];current[source]={...data.result,applicationId:d.applicationId};if(data.result.applicantName)rememberDetails(d,data.result.applicantName);delete errors[source];}catch(err){errors[source]=friendlyError(err,source);delete sessions[source];retry.push(source);}finally{advanceProgress(source,'status','মূল উৎসের উত্তর পাওয়া যাচ্ছে…');}}));}
+ finally{try{finishProgress('চেক শেষ হয়েছে। নিচে ফলাফল দেখুন।');setBusy(false);Object.keys(sourceInfo).forEach(renderResult);setPhase('result');$('retryCaptcha').classList.toggle('hidden',!retryableSources().length);}finally{setResultSearching(false);}window.scrollTo({top:0,behavior:'instant'});}
  // Fetching a replacement still requires a separate confirmation before submitting.
  if(retry.length){for(const source of retry){$('captcha-'+source).innerHTML='<div class="image-placeholder">নতুন ছবি প্রয়োজন</div>';}}
 });
-$('retryCaptcha').onclick=async()=>{if(busy||saving||Date.now()<rateUntil||securityExpired)return;const sources=Object.keys(sourceInfo).filter(source=>errors[source]||!current[source]);setPhase('review');$('reviewFeedback').textContent='নতুন ছবির লেখাটি মিলিয়ে আবার নিশ্চিত করুন।';for(const source of Object.keys(sourceInfo)){if(current[source]){$('captcha-'+source).innerHTML='<div class="checked-source">✓ এই ফলাফল আপনি দেখেছেন</div>';setCaptchaNotice(source,'');}}await prepareForReview(sources);};
+function retryableSources(){return Object.keys(sourceInfo).filter(source=>!current[source]&&!isVisaDetailsNotFound(source));}
+$('retryCaptcha').onclick=async()=>{if(busy||saving||Date.now()<rateUntil||securityExpired)return;const sources=retryableSources();if(!sources.length)return;setPhase('review');$('reviewFeedback').textContent='নতুন ছবির লেখাটি মিলিয়ে আবার নিশ্চিত করুন।';for(const source of Object.keys(sourceInfo)){if(current[source]||isVisaDetailsNotFound(source)){$('captcha-'+source).innerHTML='<div class="checked-source">'+(current[source]?'✓ এই ফলাফল আপনি দেখেছেন':'ভিসা পোর্টালে তথ্য পাওয়া যায়নি')+'</div>';setCaptchaNotice(source,'');}}await prepareForReview(sources);};
 function restart(){if(busy||saving)return;resetHuman();clearSecurityExpired();$('trackingForm').reset();sessions={};current={};errors={};renderSources();setPhase('entry');$('formFeedback').textContent='';$('reviewFeedback').textContent='';$('applicationId').focus();}
-$('newApplication').onclick=restart;$('resultNewApplication').onclick=()=>{if(busy||saving)return;resetHuman();clearSecurityExpired();setPhase('entry');$('formFeedback').textContent='BGD ও পাসপোর্ট নম্বর বদলে আবার চেক করুন।';$('entryStage').scrollIntoView({behavior:'smooth',block:'start'});$('applicationId').focus();};
+$('newApplication').onclick=restart;$('resultNewApplication').onclick=()=>{if(busy||saving)return;resetHuman();clearSecurityExpired();setPhase('entry');$('formFeedback').textContent='BGD ও পাসপোর্ট নম্বর বদলে আবার চেক করুন।';$('applicationId').focus({preventScroll:true});};
 $('editDetails').onclick=()=>{if(busy)return;resetHuman();clearSecurityExpired();setPhase('entry');$('applicationId').focus();};
 $('togglePassport').onclick=()=>{const input=$('passportNo'),show=input.type==='password';input.type=show?'text':'password';$('togglePassport').textContent=show?'লুকান':'দেখুন';$('togglePassport').setAttribute('aria-label',show?'পাসপোর্ট নম্বর লুকান':'পাসপোর্ট নম্বর দেখান');};
 for(const id of ['applicationId','passportNo'])$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\s/g,'').toUpperCase();sessions={};current={};errors={};showRecentSuggestions(id);});
@@ -2244,7 +2302,7 @@ renderSources();setPhase('entry');initHuman();
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 ['o1','o2','o3'].forEach(c=>{const d=document.createElement('i');d.className='orb '+c;document.body.appendChild(d)});
-document.addEventListener('pointermove',e=>{const t=e.target.closest?.('.form-card,.review-card,.source-box,.delivery-step-card');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reduce)return;const t=e.target.closest?.('.form-card,.review-card,.source-box,.delivery-step-card');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest?.('.btn');if(!b||b.disabled||reduce)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='ripple';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),700)});
 const bn='০১২৩৪৫৬৭৮৯',toEn=s=>s.replace(/[০-৯]/g,c=>bn.indexOf(c)),toBn=n=>String(n).replace(/\d/g,d=>bn[d]);
 function countUp(el){const node=[...el.childNodes].find(n=>n.nodeType===3);if(!node||el.dataset.counted)return;const target=parseInt(toEn(node.nodeValue),10);if(isNaN(target))return;el.dataset.counted='1';if(reduce||target===0)return;const t0=performance.now(),dur=1100;(function tick(t){const p=Math.max(0,Math.min((t-t0)/dur,1));node.nodeValue=toBn(Math.round(target*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick)})(t0)}
@@ -2289,6 +2347,7 @@ window.prepareForReview=async function(...a){
   return out;
 };
 setInterval(()=>{
+  if(phase!=='review'||document.hidden)return;
   for(const source of Object.keys(sourceInfo)){
     const box=$('captcha-'+source)?.closest('.source-box');if(!box)continue;
     const data=sessions[source];let ex=box.querySelector('.expiry');
@@ -2321,8 +2380,7 @@ function renderBanner(){
   }).join('');
   requestAnimationFrame(()=>requestAnimationFrame(()=>banner.querySelectorAll('.ring').forEach(r=>r.style.setProperty('--p',r.dataset.p))));
 }
-new MutationObserver(renderBanner).observe(rs,{childList:true,subtree:true});
-new MutationObserver(renderBanner).observe($('app'),{attributes:true,attributeFilter:['data-phase']});
+if(getComputedStyle(banner).display!=='none'){new MutationObserver(renderBanner).observe(rs,{childList:true,subtree:true});new MutationObserver(renderBanner).observe($('app'),{attributes:true,attributeFilter:['data-phase']});}
 const save=$('saveResults');
 save.addEventListener('click',()=>setTimeout(()=>{if($('saveFeedback').textContent.includes('প্রস্তুত'))toast('ছবি ডাউনলোড হচ্ছে')},1500));
 })();
