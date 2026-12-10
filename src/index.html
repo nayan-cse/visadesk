@@ -1638,28 +1638,28 @@ html.vd-locked,html.vd-locked body{overflow:hidden!important}
 @media(max-width:650px){.community-footer{margin-top:12px;font-size:11.5px}.community-link{gap:6px}}
 </style>
 <style>
-/* Visa retry notice: scoped styles override the compact result-card rules. */
-.result-window #visaResult .portal-status-card .visa-retry-message,
-.result-window #visaResult .portal-status-card .visa-retry-note{
+/* Visa and IVAC retry notices: scoped styles override the compact result-card rules. */
+.result-window :is(#visaResult,#ivacResult) .portal-status-card .visa-retry-message,
+.result-window :is(#visaResult,#ivacResult) .portal-status-card .visa-retry-note{
   display:block!important; width:100%; max-width:100%; min-width:0;
   white-space:normal!important; overflow-wrap:break-word; word-break:normal;
   text-align:left!important; font-family:'Noto Sans Bengali','DM Sans',sans-serif;
   letter-spacing:normal!important; height:auto!important;
 }
-.result-window #visaResult .portal-status-card .visa-retry-message{
+.result-window :is(#visaResult,#ivacResult) .portal-status-card .visa-retry-message{
   margin:7px 0 0!important; font-size:14px!important; line-height:1.8!important;
   color:var(--ink)!important;
 }
-.result-window #visaResult .portal-status-card .visa-retry-note{
+.result-window :is(#visaResult,#ivacResult) .portal-status-card .visa-retry-note{
   margin:9px 0 0!important; padding:8px 0 0!important;
   border-top:1px solid rgba(181,66,72,.20);
   font-size:12px!important; line-height:1.75!important; color:var(--muted)!important;
 }
-.result-window #visaResult .visa-retry-message strong,
-.result-window #visaResult .visa-retry-note strong{font-weight:700; font-size:inherit!important; color:inherit!important; white-space:normal!important}
+.result-window :is(#visaResult,#ivacResult) .visa-retry-message strong,
+.result-window :is(#visaResult,#ivacResult) .visa-retry-note strong{font-weight:700; font-size:inherit!important; color:inherit!important; white-space:normal!important}
 @media(max-width:480px){
-  .result-window #visaResult .portal-status-card .visa-retry-message{font-size:13px!important;line-height:1.85!important}
-  .result-window #visaResult .portal-status-card .visa-retry-note{font-size:11.5px!important;line-height:1.8!important}
+  .result-window :is(#visaResult,#ivacResult) .portal-status-card .visa-retry-message{font-size:13px!important;line-height:1.85!important}
+  .result-window :is(#visaResult,#ivacResult) .portal-status-card .visa-retry-note{font-size:11.5px!important;line-height:1.8!important}
 }
 </style>
 <style id="motion-stability-final">
@@ -1718,7 +1718,7 @@ function date(s){return new Date(s).toLocaleString('bn-BD',{day:'2-digit',month:
 function details(){return {applicationId:$('applicationId').value.trim().toUpperCase(),passportNo:$('passportNo').value.trim().toUpperCase()};}
 const visaDetailsNotFoundMessage='আপনার দেওয়া তথ্য পাওয়া যায়নি। আপনার ফাইলের তথ্য এখনো ভারতীয় সাইটে আপডেট হয়নি';
 function isVisaDetailsNotFound(source){return source==='visa'&&!current[source]&&errors[source]===visaDetailsNotFoundMessage;}
-function friendlyError(e,source){const messages={RATE_LIMITED:'অনুরোধের সীমা অতিক্রম হয়েছে। অপেক্ষার সময় শেষে আবার চেষ্টা করুন।',HUMAN_REQUIRED:'নতুন নিরাপত্তা যাচাই প্রয়োজন। আবেদন নম্বর অক্ষত আছে।',HUMAN_UNAVAILABLE:'নিরাপত্তা যাচাইয়ে সাময়িক সমস্যা। আবার চেষ্টা করুন।',CAPTCHA_INVALID:'ক্যাপচাটি ভুল হয়েছে। নতুন ছবি নিয়ে আবার ক্যাপচাটি নিশ্চিত করুন।',CAPTCHA_REQUIRED:'ছবির লেখাটি পূরণ করুন।',SESSION_EXPIRED:'আগের ছবির সময় শেষ হয়েছে বা সেশন বদলেছে। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',SOURCE_SESSION_EXPIRED:'মূল সাইটে আগের সেশন আর চলছে না। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',VISA_DETAILS_NOT_FOUND:visaDetailsNotFoundMessage,NO_RECORD:'আপনার দেওয়া তথ্য পাওয়া যায়নি। আবেদন ও পাসপোর্ট নম্বর মিলিয়ে দেখুন।',INVALID_INPUT:'আবেদন ও পাসপোর্ট নম্বর ঠিক করে লিখুন।',SOURCE_TIMEOUT:'মূল সাইট সময়মতো সাড়া দেয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_NETWORK:'মূল সাইটের সঙ্গে সংযোগ হয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_UNAVAILABLE:'মূল সাইট এখন সাড়া দিতে পারছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_ACCESS_BLOCKED:'মূল সাইট এই মুহূর্তে অনুরোধ গ্রহণ করছে না। পরে আবার চেষ্টা করুন।',SOURCE_FORM_UNAVAILABLE:'মূল সাইটের চেক করার পেইজ পাওয়া যায়নি। পরে আবার চেষ্টা করুন।',SOURCE_RESULT_MISSING:'মূল সাইট ফলাফলের বদলে ফর্ম ফেরত দিয়েছে। নতুন ছবি নিয়ে আবার চেক করুন।',RESULT_UNRECOGNIZED:'মূল সাইটের উত্তর থেকে ফলাফল নিশ্চিত করা যায়নি। পরে আবার চেক করুন।',SOURCE_IMAGE_UNAVAILABLE:'ছবিটি পাওয়া যায়নি। আবার নতুন ছবি নিন।'};const text=String(e?.message||e||'');if(messages[e?.code])return messages[e.code];if(source==='visa'&&/\bdetails\s+entered\s+by\s+you\s+could\s+not\s+be\s+found\b/i.test(text))return messages.VISA_DETAILS_NOT_FOUND;if(/no\s+(record|data|result)s?\s+(?:was\s+)?found|record\s+not\s+found/i.test(text))return messages.NO_RECORD;if(e?.name==='AbortError'||e?.status===504)return messages.SOURCE_TIMEOUT;if(e?.status>=500||/HTTP\s*[45]\d\d/i.test(text))return messages.SOURCE_UNAVAILABLE;if(/invalid\s*captcha|ক্যাপচা সঠিক হয়নি/i.test(text))return messages.CAPTCHA_INVALID;if(/OCR|ছবির লেখা/i.test(text))return 'ছবির লেখাটি নিজে লিখে মিলিয়ে নিন।';if(/রেকর্ড পাওয়া|no record/i.test(text))return messages.NO_RECORD;if(/Application ID|Passport Number|নম্বর ঠিক/.test(text))return messages.INVALID_INPUT;return 'এই মুহূর্তে ফলাফল আনা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।';}
+function friendlyError(e,source){const messages={RATE_LIMITED:'অনুরোধের সীমা অতিক্রম হয়েছে। অপেক্ষার সময় শেষে আবার চেষ্টা করুন।',HUMAN_REQUIRED:'নতুন নিরাপত্তা যাচাই প্রয়োজন। আবেদন নম্বর অক্ষত আছে।',HUMAN_UNAVAILABLE:'নিরাপত্তা যাচাইয়ে সাময়িক সমস্যা। আবার চেষ্টা করুন।',CAPTCHA_INVALID:'মূল সাইট ক্যাপচাটি গ্রহণ করেনি। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',CAPTCHA_REQUIRED:'ছবির লেখাটি পূরণ করুন।',SESSION_EXPIRED:'আগের ছবির সময় শেষ হয়েছে বা সেশন বদলেছে। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',SOURCE_SESSION_EXPIRED:'মূল সাইটে আগের সেশন আর চলছে না। নতুন ছবি নিয়ে আবার নিশ্চিত করুন।',VISA_DETAILS_NOT_FOUND:visaDetailsNotFoundMessage,NO_RECORD:'আপনার দেওয়া তথ্য পাওয়া যায়নি। আবেদন ও পাসপোর্ট নম্বর মিলিয়ে দেখুন।',INVALID_INPUT:'আবেদন ও পাসপোর্ট নম্বর ঠিক করে লিখুন।',SOURCE_TIMEOUT:'মূল সাইট সময়মতো সাড়া দেয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_NETWORK:'মূল সাইটের সঙ্গে সংযোগ হয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_UNAVAILABLE:'মূল সাইট এখন সাড়া দিতে পারছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।',SOURCE_ACCESS_BLOCKED:'মূল সাইট এই মুহূর্তে অনুরোধ গ্রহণ করছে না। পরে আবার চেষ্টা করুন।',SOURCE_FORM_UNAVAILABLE:'মূল সাইটের চেক করার পেইজ পাওয়া যায়নি। পরে আবার চেষ্টা করুন।',SOURCE_RESULT_MISSING:'মূল সাইট ফলাফলের বদলে ফর্ম ফেরত দিয়েছে। নতুন ছবি নিয়ে আবার চেক করুন।',RESULT_UNRECOGNIZED:'মূল সাইটের উত্তর থেকে ফলাফল নিশ্চিত করা যায়নি। পরে আবার চেক করুন।',SOURCE_IMAGE_UNAVAILABLE:'ছবিটি পাওয়া যায়নি। আবার নতুন ছবি নিন।'};const text=String(e?.message||e||'');if(messages[e?.code])return messages[e.code];if(source==='visa'&&/\bdetails\s+entered\s+by\s+you\s+could\s+not\s+be\s+found\b/i.test(text))return messages.VISA_DETAILS_NOT_FOUND;if(/no\s+(record|data|result)s?\s+(?:was\s+)?found|record\s+not\s+found/i.test(text))return messages.NO_RECORD;if(e?.name==='AbortError'||e?.status===504)return messages.SOURCE_TIMEOUT;if(e?.status>=500||/HTTP\s*[45]\d\d/i.test(text))return messages.SOURCE_UNAVAILABLE;if(/invalid\s*captcha|ক্যাপচা সঠিক হয়নি/i.test(text))return messages.CAPTCHA_INVALID;if(/OCR|ছবির লেখা/i.test(text))return 'ছবির লেখাটি নিজে লিখে মিলিয়ে নিন।';if(/রেকর্ড পাওয়া|no record/i.test(text))return messages.NO_RECORD;if(/Application ID|Passport Number|নম্বর ঠিক/.test(text))return messages.INVALID_INPUT;return 'এই মুহূর্তে ফলাফল আনা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।';}
 function statusArtwork(source,r,caution=false){
  const approved=source==='visa'&&['success','granted_printed','granted_not_printed'].includes(r.stage);
  const kind=caution?'review':approved?'approved':source==='ivac'&&r.stage==='delivered'?'delivered':source==='ivac'&&r.stage==='ready'?'ready':r.stage==='processing'?'processing':r.stage==='attention'?'attention':'received';
@@ -1781,14 +1781,14 @@ function renderResult(source){
  if(busy&&!r&&!error){title='সর্বশেষ তথ্য যাচাই করা হচ্ছে';description='মূল পোর্টাল থেকে ফলাফল আনা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।';}
  else if(r){title=info.title;description=shortMeaning(source,r);}
  else{title=isVisaDetailsNotFound(source)?'':'ফলাফল পাওয়া যায়নি';description=error||'এই মুহূর্তে ফলাফল আনা যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।';}
- // Show the requested retry guidance in the actual visa result renderer.
- const visaRetry=source==='visa'&&!r&&!busy&&!isVisaDetailsNotFound(source);
+ // Show retry guidance for both result sources.
+ const showRetry=!r&&!busy&&!isVisaDetailsNotFound(source);
  const captchaIssue=/ক্যাপচা|নতুন ছবি|আগের ছবি|সেশন/.test(error||'');
  const retryMessage=captchaIssue?'আপনার দেওয়া ক্যাপচা কোডটি ভুল হতে পারে। অনুগ্রহ করে <strong>‘আবার চেক করুন’</strong> বাটনে ক্লিক করে সঠিক ক্যাপচা দিয়ে পুনরায় চেষ্টা করুন।':esc(description);
  const retryGuidance='<p class="visa-retry-message">'+retryMessage+'</p>'
-  +'<p class="visa-retry-note"><strong>গুরুত্বপূর্ণ তথ্য:</strong> এই ফলাফলটি ছাড়া ভিসার অবস্থা নিশ্চিত করা সম্ভব নয়।</p>';
+  +'<p class="visa-retry-note"><strong>গুরুত্বপূর্ণ তথ্য:</strong> '+(source==='ivac'?'এই ফলাফলটি ছাড়া পাসপোর্ট কোন ধাপে আছে তা নিশ্চিত করা সম্ভব নয়।':'এই ফলাফলটি ছাড়া ভিসার অবস্থা নিশ্চিত করা সম্ভব নয়।')+'</p>';
  const meta=r?'<div class="portal-status-meta"><span>ফলাফল দেখার সময়: '+esc(date(r.checkedAt))+'</span></div>':'';
- const markup='<section class="portal-status-card tone-'+tone+'"><div class="portal-status-heading"><span class="portal-status-icon" aria-hidden="true">'+glyph+'</span><strong>'+heading+'</strong></div>'+(title?'<h3>'+esc(title)+'</h3>':'')+(visaRetry?retryGuidance:'<p>'+esc(description)+'</p>')+meta+'</section>';
+ const markup='<section class="portal-status-card tone-'+tone+'"><div class="portal-status-heading"><span class="portal-status-icon" aria-hidden="true">'+glyph+'</span><strong>'+heading+'</strong></div>'+(title?'<h3>'+esc(title)+'</h3>':'')+(showRetry?retryGuidance:'<p>'+esc(description)+'</p>')+meta+'</section>';
  card.innerHTML=markup;
 }
 
