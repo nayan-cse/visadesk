@@ -283,7 +283,7 @@ const form = document.querySelector('#entry');
 const mission = form.elements.mission;
 const addressDistrict = form.elements.addressDistrict;
 function updateDistrictField() {
-  const active = Boolean(mission.value);
+  const active = mission.value === 'High Commission of India, Dhaka';
   document.querySelector('#districtLabel').hidden = !active;
   addressDistrict.disabled = !active;
   addressDistrict.required = active;
@@ -387,7 +387,9 @@ form.addEventListener('submit', (event) => {
     values.purpose += (['student', 'attendant'].includes(purposePreset.value) ? ', located at ' : ', at ') + values.venueAddress.replace(/[.]+$/, '');
   }
   values.purpose = values.purpose.replace(/^the purpose of /, '');
-  values.city = values.addressDistrict;
+  values.city = values.mission === 'High Commission of India, Dhaka'
+    ? values.addressDistrict
+    : values.mission.split(', ').pop();
   for (const name of ['birth', 'signed']) {
     values[name] = dateFormat.format(new Date(values[name] + 'T00:00:00Z'));
   }
